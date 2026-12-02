@@ -1,0 +1,1163 @@
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/BUILD_INSTALLER.bat /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/BUILD_INSTALLER.bat
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/BUILD_INSTALLER.bat	2026-09-07 09:40:04.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/BUILD_INSTALLER.bat	2026-09-11 10:40:22.120437775 +0000
+@@ -14,5 +14,5 @@
+ set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+ if not exist "%ISCC%" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
+ "%ISCC%" installer.iss
+-echo Installer ready in installer_output\MARK_2_PRO_Setup_v10_3_5.exe
++echo Installer ready in installer_output\MARK_2_PRO_Setup_v10_3_6.exe
+ pause
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/CHECK_V10.bat /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/CHECK_V10.bat
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/CHECK_V10.bat	2026-09-07 09:40:02.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/CHECK_V10.bat	2026-09-11 10:40:22.120603791 +0000
+@@ -8,11 +8,11 @@
+ %PY% -m unittest discover -s tests -v
+ if errorlevel 1 goto fail
+ echo.
+-echo MARK 2 PRO V10.3.5 CHECK PASSED
++echo MARK 2 PRO V10.3.6 CHECK PASSED
+ pause
+ exit /b 0
+ :fail
+ echo.
+-echo MARK 2 PRO V10.3.5 CHECK FAILED
++echo MARK 2 PRO V10.3.6 CHECK FAILED
+ pause
+ exit /b 1
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/LUIZA_STRATEGY_GUIDE_RU.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/LUIZA_STRATEGY_GUIDE_RU.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/LUIZA_STRATEGY_GUIDE_RU.md	2026-09-07 09:43:52.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/LUIZA_STRATEGY_GUIDE_RU.md	2026-09-11 10:40:22.121125194 +0000
+@@ -1,8 +1,8 @@
+-# Luiza Strategy — руководство MARK 2 PRO v10.3.5
++# Luiza Strategy — руководство MARK 2 PRO v10.3.6
+ 
+ **by from Herman Batts**
+ 
+-Luiza в v10.3.5 — самостоятельная стратегия `LUIZA`. Она не управляет позициями
++Luiza в v10.3.6 — самостоятельная стратегия `LUIZA`. Она не управляет позициями
+ `HERMAN_RECOVERY` и распознаёт только свои комментарии `TI-LUIZA10`.
+ 
+ ## Расчёт стартового объёма
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/MARK2_PRO_USER_MANUAL_RU.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/MARK2_PRO_USER_MANUAL_RU.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/MARK2_PRO_USER_MANUAL_RU.md	2026-09-07 09:40:00.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/MARK2_PRO_USER_MANUAL_RU.md	2026-09-11 10:37:59.426718709 +0000
+@@ -1,4 +1,4 @@
+-# MARK 2 PRO v10.3.5 — подробное руководство пользователя
++# MARK 2 PRO v10.3.6 — подробное руководство пользователя
+ 
+ **by from Herman Batts**
+ 
+@@ -66,7 +66,7 @@
+ WebSocket-шлюз xAPI временно не принял соединение. Это не оценка сигнала и не
+ ошибка логики стратегии.
+ 
+-MARK 2 PRO v10.3.5 переводит соединение в безопасное состояние:
++MARK 2 PRO v10.3.6 переводит соединение в безопасное состояние:
+ 
+ 1. Статус меняется на янтарный `RECONNECTING` без модального окна.
+ 2. Новые реальные/демо-заявки и добавление новых уровней блокируются.
+@@ -284,7 +284,7 @@
+ Кнопка `FREEZE NEW RISK` немедленно блокирует новый риск и разоружает AUTO. Она
+ не отправляет торговые команды, не закрывает позиции и не отменяет защитные SL/TP.
+ 
+-Заводские лимиты v10.3.5:
++Заводские лимиты v10.3.6:
+ 
+ - daily loss 3%; weekly loss 6%; session loss 2%;
+ - drawdown stop 10%; open risk 5%;
+@@ -308,7 +308,7 @@
+ - локальный order intent до broker command;
+ - результат полной сверки.
+ 
+-Диаграммы v10.3.5 разделены на две группы:
++Диаграммы v10.3.6 разделены на две группы:
+ 
+ - `REAL` — закрытые сделки MARK 2 из синхронизированной истории брокера. В центре
+   показан чистый результат с учётом commission и storage, сегменты показывают
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/QA_REPORT_V10.txt /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/QA_REPORT_V10.txt
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/QA_REPORT_V10.txt	2026-09-07 09:43:48.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/QA_REPORT_V10.txt	2026-09-11 10:43:15.685917275 +0000
+@@ -1,10 +1,10 @@
+-MARK 2 PRO v10.3.5 — QA REPORT
+-WEEKEND / HTTP 503 RECONNECT HOTFIX
++MARK 2 PRO v10.3.6 — QA REPORT
++REAL EXECUTION / DEPLOYMENT MATRIX + WEEKEND HTTP 503 RECONNECT HOTFIX
+ by from Herman Batts
+ 
+ AUTOMATED RESULT
+ - Python py_compile / compileall: PASS.
+-- Unit/integration/forensic/runtime suite: 144/144 PASS.
++- Unit/integration/forensic/runtime suite: 150/150 PASS.
+ - Accelerated ten-minute connected-runtime regression: PASS.
+ - Repeated HTTP 503 outage/recovery runtime: PASS.
+ - Qt-only runtime and xAPI no-replay contracts: PASS.
+@@ -34,6 +34,10 @@
+ - Deployment Matrix, PIE, GRK, Replay and reconciliation: PASS.
+ - SMC, Old Money, Grid, HARE, Luiza, MTF, analytics and Research: PASS.
+ - AUTO/REAL ARM, STOP/FREEZE and existing broker guards: PASS.
++- Default SHADOW scope has zero REAL execution permission: PASS.
++- START AUTO refuses false REAL ARM with 0 executable rows: PASS.
++- Selected REAL preparation changes only selected strategy/symbol/TF scope: PASS.
++- REAL ARM succeeds only after explicit REAL deployment permission: PASS.
+ 
+ ENVIRONMENT NOTE
+ - The QA environment does not hold the user's broker credentials and cannot
+@@ -44,8 +48,10 @@
+   a target-machine check.
+ 
+ TARGET ACCEPTANCE
+-- Unpack v10.3.5 into a new folder and run CHECK_V10.bat.
++- Unpack v10.3.6 into a new folder and run CHECK_V10.bat.
+ - Build/run on Windows and connect to DEMO using the provider-correct URL.
+ - During the next actual 503 verify amber RECONNECTING, absence of a modal popup,
+   automatic recovery and an XAPI RECOVERED event with reconciliation result.
++- Before REAL, select the intended AUTO scope and use «Подготовить выбранное к REAL».
++- Confirm the UI shows REAL executable rows > 0 before START AUTO.
+ - Compare open positions with xStation before enabling REAL use.
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/README_MARK2_PRO_V10.txt /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/README_MARK2_PRO_V10.txt
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/README_MARK2_PRO_V10.txt	2026-09-07 09:39:58.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/README_MARK2_PRO_V10.txt	2026-09-11 10:42:52.465866977 +0000
+@@ -1,62 +1,84 @@
+-MARK 2 PRO v10.3.5 — WEEKEND / HTTP 503 RECONNECT HOTFIX
++MARK 2 PRO v10.3.6 — REAL EXECUTION / DEPLOYMENT MATRIX HOTFIX
+++ WEEKEND / HTTP 503 RECONNECT HOTFIX
+ by from Herman Batts
+ 
+-QUICK START
++ЧТО ИСПРАВЛЕНО В 10.3.6
++- Устранено ложное состояние, когда START AUTO мог показывать AUTO REAL ARMED,
++  но все выбранные строки Deployment Matrix оставались SHADOW и broker order
++  никогда не доходил до tradeTransaction.
++- START AUTO теперь проверяет точный выбранный AUTO scope до ARM. Если для
++  подключенного счёта разрешено 0 строк, ARM блокируется с понятной причиной.
++- Добавлена кнопка «Подготовить выбранное к REAL». Она переводит в REAL только
++  выбранные стратегии × AUTO-инструменты × настроенные для них таймфреймы.
++- Экран исполнения показывает фактическое количество разрешённых строк матрицы,
++  а не делает вывод только по deployment_default_mode.
++- SHADOW НЕ отключён: он остаётся параллельным forensic-аудитом и не имеет права
++  отправлять/изменять broker orders.
++
++QUICK START — DEMO
+ 1. Распакуйте архив в новую папку и запустите CHECK_V10.bat.
+ 2. На Windows соберите приложение через BUILD_WINDOWS.bat.
+-3. Подключитесь к xAPI DEMO.
+-4. Откройте «Настройки → Исполнение сигнала».
+-5. Выберите стратегии и инструменты AUTO.
+-6. Нажмите «Подготовить выбранное к DEMO».
+-7. Отдельно нажмите START AUTO — он не включается автоматически.
+-
+-ЕСЛИ XAPI ВОЗВРАЩАЕТ HTTP 503
+-- Это временная недоступность серверного шлюза, а не отказ стратегии.
+-- Терминал показывает RECONNECTING и блокирует только новые broker-команды.
+-- Повторные подключения выполняются с задержкой 5–300 секунд.
+-- После восстановления терминал проверяет account/margin и выполняет полную
+-  сверку позиций MARK 2 с брокером.
+-- Ранее включённый AUTO продолжится только после сверки.
+-- Неоднозначная tradeTransaction никогда не отправляется повторно.
+-- X Open Hub использует ws.xapi.pro; XTB использует ws.xtb.com. Не смешивайте
+-  адреса разных провайдеров.
++3. Откройте «Настройки → Исполнение сигнала».
++4. Выберите стратегии и инструменты AUTO.
++5. Нажмите «Подготовить выбранное к DEMO».
++6. Подключитесь к xAPI DEMO.
++7. Отдельно нажмите START AUTO.
++
++QUICK START — REAL
++1. Сначала подтвердите работу стратегии и параметров на DEMO.
++2. Откройте «Настройки → Исполнение сигнала».
++3. Выберите только те стратегии и инструменты, которым хотите разрешить REAL.
++4. Нажмите «Подготовить выбранное к REAL» и подтвердите изменение матрицы.
++5. Подключитесь к xAPI REAL.
++6. Нажмите START AUTO и введите требуемую кодовую фразу.
++7. Перед ARM проверьте строку Deployment Matrix: X/Y выбранных строк должны
++   разрешать REAL. Если X=0, v10.3.6 не даст создать ложный REAL ARM.
++
++ВАЖНО ПРО SHADOW
++- shadow_mode_enabled=True означает параллельный аудит и counterfactual tracking.
++- Это не переключатель broker execution.
++- Реальную заявку разрешает Deployment Matrix (REAL) вместе с REAL-сессией,
++  START AUTO/real_armed, signal/readiness, PIE, Global Risk и broker guards.
++- Поэтому SHADOW может и должен продолжать работать одновременно с REAL.
+ 
+ ПОЧЕМУ СИГНАЛ 100% МОЖЕТ НЕ СТАТЬ СДЕЛКОЙ
+-Quality оценивает сам setup. Исполнение дополнительно требует:
+-- подключённую xAPI-сессию;
++Quality оценивает setup. Исполнение дополнительно требует:
++- подключённую xAPI-сессию без reconnect/degraded state;
+ - включённый модуль AUTO и ручной START AUTO;
+-- разрешённые стратегию, инструмент и таймфрейм;
++- выбранные стратегию, инструмент и таймфрейм;
+ - подходящий режим Deployment Matrix;
+ - прохождение RR/history/news/spread;
+-- разрешения PIE и Global Risk Kernel;
+-- прохождение лимитов позиции, маржи, lot и broker specification.
++- разрешения Portfolio Intelligence и Global Risk Kernel;
++- прохождение лимитов позиции, маржи, объёма и broker specification;
++- отсутствие duplicate-signal guard для уже обработанного сигнала.
+ 
+ ГДЕ УВИДЕТЬ ПРИЧИНУ
+-- На карточке текущего сигнала отображается статус исполнения.
++- В «Исполнение сигнала» отображается точный scope матрицы разрешено/всего.
++- На карточке текущего сигнала отображается execution readiness.
+ - Полный список проверок находится во всплывающей подсказке карточки.
+-- События блокировки также записываются в журнал Events.
+-- Broker/strategy guard выводится как итоговая причина, если заявка дошла до
+-  последнего этапа проверки и была остановлена там.
+-
+-НАСТРОЙКИ
+-- «Допуск к исполнению» — AUTO, матрица, стратегии и инструменты.
+-- «Фильтры сигнала» — Quality, RR, history, news и spread.
+-- «Объём и риск-блокировки» — sizing, lot, лимиты позиций, PIE и GRK.
+-- В «Все параметры» фиксированные значения выбираются списками/галочками;
+-  матрицы редактируются в специализированных вкладках.
++- Блокировки записываются в Events и forensic/audit журнал.
++
++ЕСЛИ XAPI ВОЗВРАЩАЕТ HTTP 503
++- Терминал переходит в RECONNECTING и блокирует новые broker-команды.
++- Повторные подключения: backoff 5–300 секунд.
++- После восстановления выполняются account/margin probe и reconciliation.
++- Ранее включённый AUTO продолжится только после сверки.
++- Неоднозначная tradeTransaction никогда не воспроизводится автоматически.
+ 
+ ВАЖНО
+ - Сохранение настроек всегда разоружает AUTO.
+ - «Подготовить выбранное к DEMO» никогда не разрешает REAL.
+-- REAL требует REAL-сессию, REAL в матрице и отдельное подтверждение ARM.
+-- Не отключайте риск-защиты ради принудительного открытия сделки: сначала
+-  прочитайте конкретную причину блокировки.
++- «Подготовить выбранное к REAL» не отправляет сделку само по себе.
++- REAL требует REAL-сессию, REAL в матрице, START AUTO и отдельное подтверждение.
++- PIE/GRK и остальные risk/broker guards в хотфиксе не обходятся и не ослаблены.
+ 
+ VALIDATION
+-- 144/144 автоматических теста PASS.
++- 150/150 автоматических тестов PASS.
++- Python compileall PASS.
++- 6 новых регрессионных тестов покрывают REAL/SHADOW deployment hotfix.
+ - 10-минутная connected-runtime симуляция PASS.
+-- Повторяющийся 503 → backoff → reconciliation → resume PASS.
+-- Стабильная v10.3.4 не перезаписана.
++- Сценарий HTTP 503 → backoff → reconciliation → resume PASS.
++- Стабильная v10.3.4 и исходный архив v10.3.5 не перезаписаны.
+ 
+ Crash log: %APPDATA%\TechnoInvestSMC\MARK2_PRO_v10_crash.log
+ Analytics DB: %APPDATA%\TechnoInvestSMC\analytics_v8.sqlite3
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/README_WINDOWS.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/README_WINDOWS.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/README_WINDOWS.md	2026-09-07 09:39:58.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/README_WINDOWS.md	2026-09-11 10:43:34.023756873 +0000
+@@ -1,4 +1,4 @@
+-# MARK 2 PRO v10.3.5
++# MARK 2 PRO v10.3.6
+ 
+ ## Weekend / HTTP 503 Reconnect Hotfix
+ 
+@@ -6,7 +6,7 @@
+ 
+ MARK 2 PRO — Windows-терминал на PySide6/Qt для рыночного анализа, нескольких
+ торговых стратегий, контролируемого исполнения и forensic-аудита рядом с xStation
+-/ X Open Hub. В v10.3.5 добавлено контролируемое восстановление после временной
++/ X Open Hub. В v10.3.6 добавлено контролируемое восстановление после временной
+ недоступности xAPI (`HTTP 503`, timeout, reset/refused connection). Терминал
+ больше не останавливает event loop модальным окном при таком сбое: он временно
+ блокирует новые заявки, переподключается и сверяет позиции с брокером.
+@@ -62,7 +62,7 @@
+ ## Временная недоступность xAPI и HTTP 503
+ 
+ `503 Service Temporarily Unavailable` формируется сервером/шлюзом xAPI и не
+-является отказом стратегии или неверным торговым сигналом. В v10.3.5:
++является отказом стратегии или неверным торговым сигналом. В v10.3.6:
+ 
+ - вместо блокирующего окна появляется янтарный статус `RECONNECTING`;
+ - новые заявки и новые уровни корзин приостанавливаются;
+@@ -111,7 +111,7 @@
+ При включённом shadow_include_blocked блокированные PIE сигналы исследуются в
+ отдельной группе PIE_BLOCKED_COUNTERFACTUAL.
+ 
+-В v10.3.5 диаграммы разделены на `REAL` и `SHADOW`. REAL строится по закрытой
++В v10.3.6 диаграммы разделены на `REAL` и `SHADOW`. REAL строится по закрытой
+ истории сделок MARK 2 у брокера и включает commission/storage; Shadow показывает
+ результат виртуальных эпизодов в R. Нажатие `Полная сверка с брокером` загружает
+ историю и обновляет диаграммы. Участвующие REAL-строки видны в таблице
+@@ -195,6 +195,12 @@
+ Shadow/DEMO/REAL. Переход вниз не прекращает защитное сопровождение уже открытой
+ recovery-корзины. Сохранение матрицы разоружает AUTO.
+ 
++В v10.3.6 исправлен ложный REAL ARM при полностью SHADOW scope. START AUTO
++проверяет точный выбранный scope и откажется ARM, если для подключённого счёта
++разрешено 0 строк. В «Настройки → Исполнение сигнала» есть отдельная кнопка
++«Подготовить выбранное к REAL», которая повышает только выбранные стратегии ×
++AUTO-инструменты × их TF. Shadow при этом остаётся параллельным audit-контуром.
++
+ GRK учитывает daily/weekly/session loss, drawdown, открытый риск до SL, позиции
+ без SL, общий lot, валютную экспозицию, margin, серию убытков и CRITICAL-аномалии
+ сверки. FREEZE блокирует новый риск, но не отправляет торговых команд и не
+@@ -209,7 +215,7 @@
+ 
+ ## Проверка и ограничения
+ 
+-В релизе прошло 144/144 автоматических теста, включая ускоренную 10-минутную
++В релизе прошло 150/150 автоматических тестов, включая 6 новых REAL/SHADOW regression tests, ускоренную 10-минутную
+ подключённую сессию и полный сценарий повторяющегося HTTP 503 с восстановлением.
+ Финальная Windows-сборка и
+ фактические xAPI permissions,
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/REAL_EXECUTION_HOTFIX_ANALYSIS_RU.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/REAL_EXECUTION_HOTFIX_ANALYSIS_RU.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/REAL_EXECUTION_HOTFIX_ANALYSIS_RU.md	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/REAL_EXECUTION_HOTFIX_ANALYSIS_RU.md	2026-09-11 10:42:59.161489176 +0000
+@@ -0,0 +1,155 @@
++# MARK 2 PRO v10.3.6 — анализ и исправление REAL execution
++
++## Итог
++
++Причина «REAL включён, SHADOW работает, сделок нет» подтверждена в developer/owner v10.3.5.
++Проблема находилась **до xAPI tradeTransaction**, а не в отправке ордера.
++
++На заводских настройках:
++
++- `deployment_matrix_enabled = True`;
++- `deployment_default_mode = "SHADOW"`;
++- `deployment_matrix = {}`;
++- `shadow_mode_enabled = True`;
++- `autotrade_enabled = False`.
++
++После включения AUTO пользователь мог выполнить START AUTO на REAL, но если ни одна
++строка Deployment Matrix не была вручную переведена в `REAL`, функция
++`deployment_permission()` возвращала `broker_new_risk_allowed=False`.
++В `_process_strategy_actions()` это приводило к выходу **до** вызова торгового
++контроллера и `tradeTransaction`.
++
++При типичном factory scope проекта это означало 90 выбранных строк и 0 строк,
++разрешающих REAL execution.
++
++## Почему SHADOW продолжал работать
++
++Это ожидаемая архитектура, а не причина блокировки.
++
++`shadow_mode_enabled` используется для forensic/counterfactual наблюдения. Shadow
++может создавать audit episode, записывать котировки и считать альтернативный исход,
++но у него нет собственного broker command path. Его задача — работать параллельно
++с DEMO/REAL и собирать доказательства поведения алгоритма.
++
++Broker execution определяется отдельно:
++
++1. xAPI connection/session state;
++2. `autotrade_enabled`;
++3. runtime `autotrade_armed` / `real_armed`;
++4. выбранный AUTO symbol;
++5. Deployment Matrix permission;
++6. signal/readiness filters;
++7. Portfolio Intelligence;
++8. Global Risk Kernel;
++9. strategy-specific guards;
++10. broker symbol/volume/margin/spread specification;
++11. `tradeTransaction` и проверка `tradeTransactionStatus`.
++
++## Исправления v10.3.6
++
++### 1. START AUTO preflight
++
++Перед ARM терминал теперь считает точный selected AUTO scope:
++
++`enabled strategies × AUTO symbols × strategy timeframes`.
++
++Если Deployment Matrix включена и для подключённого счёта разрешено 0 строк,
++START AUTO прекращается с явным предупреждением. Состояние `AUTO REAL ARMED` при
++полностью SHADOW scope больше не создаётся.
++
++### 2. «Подготовить выбранное к REAL»
++
++В «Настройки → Исполнение сигнала» добавлена отдельная операция, которая переводит
++в `REAL` **только выбранный scope**. Весь watchlist глобально не повышается.
++
++Операция не отправляет сделку. После неё всё равно требуются REAL xAPI session,
++START AUTO, кодовая фраза и все risk guards.
++
++### 3. Точная сводка Deployment Matrix
++
++UI больше не делает ложный вывод только из `deployment_default_mode=SHADOW`.
++Он считает реальные индивидуальные строки и показывает `разрешено X/Y` для DEMO
++или REAL.
++
++### 4. Видимый scope при ARM
++
++REAL/DEMO confirmation показывает количество executable rows, а статус ARM содержит
++badge `X/Y`. Это позволяет сразу видеть частичное разрешение матрицы.
++
++### 5. Safety-инварианты сохранены
++
++Хотфикс **не**:
++
++- отключает SHADOW;
++- отключает PIE;
++- отключает Global Risk Kernel;
++- меняет hard stops / basket loss caps;
++- автоматически переводит весь терминал в REAL;
++- повторяет `tradeTransaction` после неоднозначного network failure;
++- обходит manual REAL confirmation.
++
++## Проверка торгового пути
++
++Проверены реальные точки отправки broker command:
++
++- directional execution: `trading.py`;
++- Grid: `grid_martingale.py`;
++- HARE/LUIZA recovery execution: `herman_recovery.py`;
++- transport: `xapi_client.py`.
++
++`xapi_client.trade_transaction()` отправляет `tradeTransaction`, получает `order`,
++после чего проверяется `tradeTransactionStatus`; accepted status = `3`.
++Проблема v10.3.5 происходила раньше этой точки.
++
++## Автотесты
++
++Исходная developer v10.3.5:
++
++- compileall: PASS;
++- 144/144 tests: PASS.
++
++Developer hotfix v10.3.6:
++
++- compileall: PASS;
++- 150/150 tests: PASS;
++- +6 regression tests по REAL/SHADOW hotfix.
++
++Новые тесты подтверждают:
++
++1. default SHADOW scope не разрешает REAL;
++2. REAL preparation меняет только выбранный scope;
++3. DEMO и REAL permission остаются различными;
++4. START AUTO отказывается создавать ложный REAL ARM при 0 REAL rows;
++5. REAL ARM допускается после явного REAL permission;
++6. UI содержит явный REAL preparation path и preflight.
++
++## Что ещё может легитимно остановить сделку после исправления
++
++Если после подготовки REAL сигнал есть, но сделка не открылась, нужно смотреть
++Execution Readiness / Events. Нормальные блокирующие причины включают:
++
++- reconnect/degraded xAPI state;
++- инструмент не входит в AUTO symbols;
++- конкретный strategy/symbol/TF row не REAL;
++- history/quality/RR/news/spread filter;
++- PIE BLOCK;
++- Global Risk BLOCK/FREEZE/daily-loss/currency concentration;
++- open-position / per-symbol / daily-trade cap;
++- margin or volume floor/specification;
++- duplicate signal;
++- strategy-specific Grid/HARE/LUIZA guard.
++
++Это защитные условия, и v10.3.6 их намеренно сохраняет.
++
++## Рекомендуемая smoke-проверка перед REAL
++
++1. Собрать v10.3.6 на Windows.
++2. Запустить `CHECK_V10.bat`.
++3. Проверить выбранную стратегию/инструмент на DEMO.
++4. Убедиться, что DEMO показывает executable rows > 0.
++5. После подтверждения поведения переключить **только нужный scope** через
++   «Подготовить выбранное к REAL».
++6. Подключиться к REAL и убедиться, что UI показывает `REAL: X/Y`, X > 0.
++7. Выполнить START AUTO + кодовую фразу.
++8. Для первого реального запуска использовать минимально допустимый объём и
++   проверить `Events`, Execution Readiness и broker history.
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/RELEASE_MANIFEST_V10_3_6.txt /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/RELEASE_MANIFEST_V10_3_6.txt
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/RELEASE_MANIFEST_V10_3_6.txt	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/RELEASE_MANIFEST_V10_3_6.txt	2026-09-11 10:43:15.685967259 +0000
+@@ -0,0 +1,21 @@
++MARK 2 PRO v10.3.6 — REAL EXECUTION / DEPLOYMENT MATRIX HOTFIX
++Developer/Owner source package.
++
++Primary hotfix files:
++- app.py
++- deployment_policy.py
++- pro_ui.py
++- tests/test_v10_3_6_real_execution_hotfix.py
++
++Behavior:
++- SHADOW remains forensic telemetry and can run in parallel with REAL.
++- REAL broker execution is impossible unless selected deployment rows are REAL.
++- START AUTO refuses to arm when selected scope has zero broker-executable rows.
++- UI provides explicit “Подготовить выбранное к REAL” for the selected AUTO scope.
++- PIE, GRK, margin/spread/news/lot/position guards and REAL runtime confirmation remain intact.
++
++Validation:
++- python compileall: PASS.
++- python unittest discover: 150/150 PASS.
++- 6 dedicated REAL/SHADOW deployment regression tests included.
++- Windows GUI/broker live acceptance still requires target-machine DEMO/REAL session.
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/RELEASE_NOTES_V10.txt /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/RELEASE_NOTES_V10.txt
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/RELEASE_NOTES_V10.txt	2026-09-07 09:43:46.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/RELEASE_NOTES_V10.txt	2026-09-11 10:42:53.094575780 +0000
+@@ -1,4 +1,12 @@
+-MARK 2 PRO v10.3.5 — WEEKEND / HTTP 503 RECONNECT HOTFIX
++MARK 2 PRO v10.3.6 — REAL EXECUTION / DEPLOYMENT MATRIX HOTFIX
++
++- Исправлено ложное состояние AUTO REAL ARMED при нулевом количестве REAL-разрешённых строк.
++- START AUTO теперь останавливается с явной причиной, если выбранный AUTO scope весь остаётся SHADOW/DEMO.
++- Добавлена безопасная кнопка «Подготовить выбранное к REAL»: она меняет только выбранные стратегии × AUTO-инструменты × их TF.
++- SHADOW сохранён как параллельный forensic-аудит и больше не воспринимается как замена broker execution.
++- REAL по-прежнему требует REAL xAPI-сессию, ручной START AUTO, кодовую фразу, PIE/GRK и broker guards.
++
++INHERITED FROM v10.3.5 — WEEKEND / HTTP 503 RECONNECT HOTFIX
+ by from Herman Batts
+ 
+ ИСПРАВЛЕННАЯ ПРИЧИНА
+@@ -42,7 +50,8 @@
+ - Стабильная v10.3.4 не перезаписана.
+ 
+ ПРОВЕРКА
+-- 144/144 unit, integration, forensic, runtime и xAPI recovery теста пройдены.
++- В исходном reconnect-релизе v10.3.5 было 144/144 теста PASS.
++- В текущем v10.3.6 после REAL execution hotfix: 150/150 тестов PASS.
+ - Ускоренная 10-минутная connected-runtime симуляция пройдена.
+ - Полный сценарий 503: четыре попытки, backoff, account/margin probe,
+   reconciliation, сохранение AUTO и resume monitoring — пройден.
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/REPORTING_GUIDE.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/REPORTING_GUIDE.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/REPORTING_GUIDE.md	2026-09-07 09:43:54.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/REPORTING_GUIDE.md	2026-09-11 10:40:22.121012405 +0000
+@@ -1,6 +1,6 @@
+ # Detailed Trading Journal & Reports
+ 
+-**MARK 2 PRO v10.3.5 — by from Herman Batts**
++**MARK 2 PRO v10.3.6 — by from Herman Batts**
+ 
+ ## Где хранятся логи
+ Основная аналитическая база:
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/RUN_DIAGNOSTIC.bat /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/RUN_DIAGNOSTIC.bat
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/RUN_DIAGNOSTIC.bat	2026-09-07 09:40:02.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/RUN_DIAGNOSTIC.bat	2026-09-11 10:40:22.120554949 +0000
+@@ -1,7 +1,7 @@
+ @echo off
+ setlocal
+ cd /d "%~dp0"
+-title MARK 2 PRO v10.3.5 - Diagnostic Run
++title MARK 2 PRO v10.3.6 - Diagnostic Run
+ 
+ if not exist .venv\Scripts\python.exe (
+   echo Build environment not found. Run BUILD_WINDOWS.bat first.
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/SHADOW_AUDIT_GUIDE_RU.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/SHADOW_AUDIT_GUIDE_RU.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/SHADOW_AUDIT_GUIDE_RU.md	2026-09-07 09:43:50.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/SHADOW_AUDIT_GUIDE_RU.md	2026-09-11 10:40:22.121296497 +0000
+@@ -1,4 +1,4 @@
+-# MARK 2 PRO v10.3.5 — Shadow & Execution Audit
++# MARK 2 PRO v10.3.6 — Shadow & Execution Audit
+ 
+ by from Herman Batts
+ 
+@@ -127,7 +127,7 @@
+ | POSITION_FIELD_MISMATCH | Не совпали symbol, side или volume | Остановить AUTO и проверить фактическую позицию |
+ 
+ Сверка ничего не закрывает и не открывает: это диагностическая операция.
+-В v10.3.5 она также сохраняет закрытые сделки MARK 2 в локальную broker-history
++В v10.3.6 она также сохраняет закрытые сделки MARK 2 в локальную broker-history
+ таблицу для диаграмм. Это чтение истории, а не торговая команда.
+ 
+ ## Снимки настроек и алгоритмов
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/STRATEGY_CONTROL_GUIDE_RU.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/STRATEGY_CONTROL_GUIDE_RU.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/STRATEGY_CONTROL_GUIDE_RU.md	2026-09-07 09:43:54.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/STRATEGY_CONTROL_GUIDE_RU.md	2026-09-11 10:37:59.427001112 +0000
+@@ -1,4 +1,4 @@
+-# MARK 2 PRO v10.3.5 — Strategy Control и Global Risk Kernel
++# MARK 2 PRO v10.3.6 — Strategy Control и Global Risk Kernel
+ 
+ **by from Herman Batts**
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/VERSION.txt /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/VERSION.txt
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/VERSION.txt	2026-09-07 09:26:34.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/VERSION.txt	2026-09-11 10:42:52.463989101 +0000
+@@ -1,4 +1,4 @@
+-MARK 2 PRO 10.3.5
+-WEEKEND / HTTP 503 RECONNECT HOTFIX
++MARK 2 PRO 10.3.6
++REAL EXECUTION / DEPLOYMENT MATRIX + WEEKEND HTTP 503 RECONNECT HOTFIX
+ Qt-only runtime based on the stable 10.3.4 execution-readiness baseline
+ by from Herman Batts
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/XAPI_RECONNECT_GUIDE_RU.md /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/XAPI_RECONNECT_GUIDE_RU.md
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/XAPI_RECONNECT_GUIDE_RU.md	2026-09-07 09:43:50.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/XAPI_RECONNECT_GUIDE_RU.md	2026-09-11 10:40:22.121417866 +0000
+@@ -1,4 +1,4 @@
+-# MARK 2 PRO v10.3.5 — восстановление xAPI
++# MARK 2 PRO v10.3.6 — восстановление xAPI
+ 
+ **by from Herman Batts**
+ 
+@@ -15,7 +15,7 @@
+ controller event pump, пока диалог открыт, чтобы не допустить повторного входа в
+ GUI. В результате тот же event pump не мог запустить heartbeat или reconnect.
+ 
+-## Как работает v10.3.5
++## Как работает v10.3.6
+ 
+ | Этап | Состояние терминала | Торговые действия |
+ |---|---|---|
+@@ -64,7 +64,7 @@
+ 
+ ## Проверка hotfix
+ 
+-1. Распакуйте v10.3.5 отдельно от старой версии.
++1. Распакуйте v10.3.6 отдельно от старой версии.
+ 2. Запустите `CHECK_V10.bat`.
+ 3. Соберите `BUILD_WINDOWS.bat` и сначала подключитесь к DEMO.
+ 4. Включите мониторинг и убедитесь, что обычная торговая готовность работает.
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/app.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/app.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/app.py	2026-09-07 09:34:34.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/app.py	2026-09-11 10:42:01.745124281 +0000
+@@ -38,7 +38,7 @@
+ from analytics_log import AnalyticsJournal, REPORT_DIR
+ from audit_engine import ForensicAudit
+ from portfolio_intelligence import PortfolioIntelligenceEngine, apply_portfolio_decision
+-from deployment_policy import deployment_permission
++from deployment_policy import deployment_permission, deployment_scope_summary
+ from execution_readiness import evaluate_execution_readiness, readiness_summary, with_execution_result
+ from global_risk import GlobalRiskDecision, GlobalRiskKernel, apply_global_risk_decision
+ from ui_utils import ScrollableFrame
+@@ -66,7 +66,7 @@
+ 
+ class App(tk.Tk):
+     EDITION = "DEVELOPER"
+-    VERSION = "10.3.5"
++    VERSION = "10.3.6"
+ 
+     def __init__(self):
+         super().__init__()
+@@ -2837,6 +2837,25 @@
+         mode = self.connected_mode or self.mode.get().lower()
+         strategies = self._enabled_strategies() if bool(self.s.get("multi_strategy_enabled", True)) else [self._active_strategy()]
+         labels = ", ".join(strategy_label(x) for x in strategies)
++        selected_trade_symbols = parse_symbols(self.s.get("autotrade_symbols"), [])
++        deployment_scope = deployment_scope_summary(
++            self.s, mode, strategies=strategies, symbols=selected_trade_symbols,
++        )
++        if bool(self.s.get("deployment_matrix_enabled", True)) and deployment_scope["executable"] <= 0:
++            target = "REAL" if mode == "real" else "DEMO"
++            modes = ", ".join(f"{name}={count}" for name, count in sorted(deployment_scope["modes"].items())) or "нет строк"
++            messagebox.showwarning(
++                "Deployment Matrix",
++                f"START AUTO остановлен: ни одна выбранная строка не разрешает {target}-исполнение.\n\n"
++                f"Выбранный AUTO scope: {deployment_scope['total']} строк; {modes}.\n\n"
++                f"Откройте Настройки → Исполнение сигнала и нажмите «Подготовить выбранное к {target}», "
++                "либо точечно переведите нужные строки в Матрице запуска. SHADOW продолжает аудит, но broker order не отправляет.",
++            )
++            return
++        scope_note = (
++            f"Deployment Matrix: {deployment_scope['executable']}/{deployment_scope['total']} "
++            f"строк выбранного AUTO scope разрешают {mode.upper()}-исполнение."
++        )
+         includes_grid = "GRID_MARTINGALE" in strategies
+         includes_recovery = any(st in strategies for st in ("HERMAN_RECOVERY", "LUIZA"))
+         includes_averaging = includes_grid or includes_recovery
+@@ -2865,7 +2884,7 @@
+                 required = "REAL"
+             phrase = simpledialog.askstring(
+                 "REAL автоторговля",
+-                f"Это реальный торговый счет. AUTO-стратегии: {labels}. Для подтверждения введите: {required}",
++                f"Это реальный торговый счет. AUTO-стратегии: {labels}.\n{scope_note}\n\nДля подтверждения введите: {required}",
+                 parent=self,
+             )
+             if phrase != required:
+@@ -2873,20 +2892,25 @@
+                 return
+             text = (
+                 f"Разрешить программе автоматически открывать реальные сделки одновременно по стратегиям: {labels}?\n\n"
++                f"{scope_note}\n\n"
+                 "Глобальные лимиты позиций/маржи и strategy-specific guards применяются перед каждой операцией. Убытки, гэпы и проскальзывание возможны."
+             )
+             if not messagebox.askyesno("Подтверждение REAL", text):
+                 return
+             self.real_armed = True
+         else:
+-            if not messagebox.askyesno("DEMO автоторговля", f"Включить автоматическую DEMO-торговлю по стратегиям: {labels}?"):
++            if not messagebox.askyesno("DEMO автоторговля", f"Включить автоматическую DEMO-торговлю по стратегиям: {labels}?\n\n{scope_note}"):
+                 return
+             self.real_armed = False
+ 
+         self.autotrade_armed = True
+         short = "MULTI" if len(strategies) > 1 else {"SMART_MONEY":"SMC", "OLD_MONEY":"OLD", "GRID_MARTINGALE":"GRID", "HERMAN_RECOVERY":"HARE", "LUIZA":"LUIZA"}.get(strategies[0], strategies[0][:5])
+-        self.trade_state_lbl.config(text=f"  AUTO {mode.upper()} {short} ARMED  ", bg=RED if mode == "real" else GREEN)
+-        self._show_event({"type": "AUTO", "symbol": "", "tf": "", "quality": "", "message": f"Autotrading armed for {mode.upper()}: {labels}"})
++        scope_badge = f"{deployment_scope['executable']}/{deployment_scope['total']}"
++        self.trade_state_lbl.config(text=f"  AUTO {mode.upper()} {short} ARMED · {scope_badge}  ", bg=RED if mode == "real" else GREEN)
++        self._show_event({
++            "type": "AUTO", "symbol": "", "tf": "", "quality": "",
++            "message": f"Autotrading armed for {mode.upper()}: {labels}; deployment {scope_badge}",
++        })
+         if not self.monitor_var.get():
+             self.monitor_var.set(True)
+             self._schedule_monitor(immediate=True)
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/audit_engine.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/audit_engine.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/audit_engine.py	2026-09-07 09:26:28.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/audit_engine.py	2026-09-11 10:40:22.119063601 +0000
+@@ -21,7 +21,7 @@
+ 
+ 
+ AUDIT_SCHEMA_VERSION = 4
+-ALGORITHM_BUILD = "MARK 2 PRO v10.3.5"
++ALGORITHM_BUILD = "MARK 2 PRO v10.3.6"
+ ROBOT_PREFIXES = ("TI-V", "TI-GRID", "TI-HARE", "TI-LUIZA")
+ 
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/deployment_policy.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/deployment_policy.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/deployment_policy.py	2026-08-31 08:58:10.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/deployment_policy.py	2026-09-11 10:37:57.172727676 +0000
+@@ -132,6 +132,86 @@
+     )
+ 
+ 
++
++def deployment_scope_keys(
++    settings: Mapping[str, Any], strategies: Iterable[Any] | None = None,
++    symbols: Iterable[Any] | None = None,
++) -> list[str]:
++    """Return canonical deployment keys for the operator-selected AUTO scope.
++
++    The scope is intentionally limited to enabled strategies, AUTO symbols and
++    each strategy's configured timeframes.  It never broadens permissions to the
++    whole watchlist.
++    """
++    selected_strategies = [
++        _strategy(value) for value in (strategies if strategies is not None else settings.get("enabled_strategies", ()) or ())
++        if str(value or "").strip()
++    ]
++    selected_symbols = [
++        _symbol(value) for value in (symbols if symbols is not None else settings.get("autotrade_symbols", ()) or ())
++        if str(value or "").strip()
++    ]
++    strategy_tfs = settings.get("strategy_timeframes", {})
++    if not isinstance(strategy_tfs, Mapping):
++        strategy_tfs = {}
++    fallback_tfs = settings.get("analysis_timeframes", ()) or ()
++    keys: list[str] = []
++    seen: set[str] = set()
++    for strategy in selected_strategies:
++        timeframes = strategy_tfs.get(strategy, fallback_tfs) or ()
++        for symbol in selected_symbols:
++            for timeframe in timeframes:
++                key = deployment_key(strategy, symbol, timeframe)
++                if key not in seen:
++                    seen.add(key)
++                    keys.append(key)
++    return keys
++
++
++def set_deployment_scope_mode(
++    settings: Mapping[str, Any], target_mode: Any,
++    strategies: Iterable[Any] | None = None, symbols: Iterable[Any] | None = None,
++) -> tuple[Dict[str, str], int, int]:
++    """Return a sanitized matrix with only the selected AUTO scope promoted/demoted."""
++    mode = sanitize_mode(target_mode)
++    matrix = sanitize_matrix(settings.get("deployment_matrix"))
++    keys = deployment_scope_keys(settings, strategies, symbols)
++    changed = 0
++    for key in keys:
++        if matrix.get(key) != mode:
++            changed += 1
++        matrix[key] = mode
++    return matrix, changed, len(keys)
++
++
++def deployment_scope_summary(
++    settings: Mapping[str, Any], connected_mode: Any,
++    strategies: Iterable[Any] | None = None, symbols: Iterable[Any] | None = None,
++) -> Dict[str, Any]:
++    """Summarize how many selected AUTO rows can reach the connected broker account."""
++    account = str(connected_mode or "").strip().lower()
++    keys = deployment_scope_keys(settings, strategies, symbols)
++    if not keys:
++        return {"total": 0, "executable": 0, "blocked": 0, "modes": {}, "account": account}
++    if not bool(settings.get("deployment_matrix_enabled", True)):
++        return {
++            "total": len(keys), "executable": len(keys), "blocked": 0,
++            "modes": {"LEGACY": len(keys)}, "account": account,
++        }
++    matrix = sanitize_matrix(settings.get("deployment_matrix"))
++    default = sanitize_mode(settings.get("deployment_default_mode", "SHADOW"))
++    counts: Dict[str, int] = {}
++    executable = 0
++    for key in keys:
++        mode = matrix.get(key, default)
++        counts[mode] = counts.get(mode, 0) + 1
++        if (account == "real" and mode == "REAL") or (account == "demo" and mode in ("DEMO", "REAL")):
++            executable += 1
++    return {
++        "total": len(keys), "executable": executable, "blocked": len(keys) - executable,
++        "modes": counts, "account": account,
++    }
++
+ def deployment_rows(settings: Mapping[str, Any]) -> list[Dict[str, str]]:
+     rows: list[Dict[str, str]] = []
+     strategies = [str(x).upper() for x in settings.get("enabled_strategies", ()) or ()]
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/headless_controller.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/headless_controller.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/headless_controller.py	2026-09-07 09:28:58.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/headless_controller.py	2026-09-11 10:37:59.427464449 +0000
+@@ -558,7 +558,7 @@
+             terminal_only=period["terminal_only"],
+             settings_snapshot=self.s,
+             active_algorithms=active_algorithms,
+-            version="MARK 2 PRO v10.3.5",
++            version="MARK 2 PRO v10.3.6",
+         )
+ 
+     def global_risk_snapshot(self):
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/installer.iss /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/installer.iss
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/installer.iss	2026-09-07 09:26:34.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/installer.iss	2026-09-11 10:40:22.120682384 +0000
+@@ -1,5 +1,5 @@
+ #define MyAppName "MARK 2 PRO"
+-#define MyAppVersion "10.3.5"
++#define MyAppVersion "10.3.6"
+ #define MyAppPublisher "TechnoInvest / Herman Batts"
+ #define MyAppExeName "Mark2PRO.exe"
+ [Setup]
+@@ -10,7 +10,7 @@
+ DefaultDirName={autopf}\MARK 2 PRO
+ DefaultGroupName={#MyAppName}
+ OutputDir=installer_output
+-OutputBaseFilename=MARK_2_PRO_Setup_v10_3_5
++OutputBaseFilename=MARK_2_PRO_Setup_v10_3_6
+ Compression=lzma
+ SolidCompression=yes
+ WizardStyle=modern
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/pro_ui.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/pro_ui.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/pro_ui.py	2026-09-07 09:22:48.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/pro_ui.py	2026-09-11 10:42:01.743737907 +0000
+@@ -1,4 +1,4 @@
+-"""MARK 2 PRO v10.3.5 PySide6 presentation layer.
++"""MARK 2 PRO v10.3.6 PySide6 presentation layer.
+ 
+ The controller remains authoritative for market access, strategy execution,
+ risk checks, persistence and background workers.  A
+@@ -24,7 +24,10 @@
+ from settings import VALID_STRATEGIES, save_settings as persist_settings
+ from mtf_engine import SUPPORTED_MTF
+ from xapi_client import PERIODS
+-from deployment_policy import DEPLOYMENT_MODES, deployment_key, deployment_rows, sanitize_matrix
++from deployment_policy import (
++    DEPLOYMENT_MODES, deployment_key, deployment_rows, sanitize_matrix,
++    set_deployment_scope_mode, deployment_scope_summary,
++)
+ from execution_readiness import readiness_key, readiness_summary
+ from forensic_filters import history_period
+ from ui_localization import (
+@@ -38,7 +41,7 @@
+ )
+ 
+ 
+-VERSION = "10.3.5"
++VERSION = "10.3.6"
+ 
+ 
+ SETTING_CHOICES_RU = {
+@@ -1850,8 +1853,12 @@
+         save.clicked.connect(self._save_execution_filters)
+         prepare_demo = QtWidgets.QPushButton("Подготовить выбранное к DEMO")
+         prepare_demo.clicked.connect(self._prepare_selected_demo_execution)
++        prepare_real = QtWidgets.QPushButton("Подготовить выбранное к REAL")
++        prepare_real.setObjectName("Stop")
++        prepare_real.clicked.connect(self._prepare_selected_real_execution)
+         buttons.addWidget(save)
+         buttons.addWidget(prepare_demo)
++        buttons.addWidget(prepare_real)
+         buttons.addStretch(1)
+         outer.addLayout(buttons)
+         self._refresh_execution_settings_summary()
+@@ -2631,6 +2638,7 @@
+         enabled = [name for name, control in self.execution_strategy_checks.items() if control.isChecked()]
+         symbols = [name for name, control in self.execution_symbol_checks.items() if control.isChecked()]
+         blockers = []
++        notes = []
+         if not bool(getattr(self.controller, "connected", False)):
+             blockers.append("нет подключения xAPI")
+         if not self.execution_checks["autotrade_enabled"].isChecked():
+@@ -2643,15 +2651,35 @@
+             blockers.append("не выбран ни один инструмент AUTO")
+         if self.execution_checks["global_risk_manual_freeze"].isChecked():
+             blockers.append("включён FREEZE нового риска")
+-        default_mode = str(self.execution_choices["deployment_default_mode"].currentData())
+-        if self.execution_checks["deployment_matrix_enabled"].isChecked() and default_mode in {"OFF", "SHADOW"}:
+-            blockers.append(f"режим по умолчанию {default_mode}; проверьте индивидуальные строки матрицы")
++
++        # Preview the exact selected AUTO scope instead of judging execution by
++        # deployment_default_mode alone.  The default may remain SHADOW while
++        # explicitly selected strategy/symbol/TF rows are REAL/DEMO-enabled.
++        preview = dict(self.controller.s)
++        preview.update(self._execution_filter_values())
++        target_account = str(
++            getattr(self.controller, "connected_mode", None)
++            or getattr(getattr(self.controller, "mode", None), "get", lambda: preview.get("mode", "demo"))()
++            or preview.get("mode", "demo")
++        ).lower()
++        scope = deployment_scope_summary(preview, target_account, strategies=enabled, symbols=symbols)
++        if self.execution_checks["deployment_matrix_enabled"].isChecked() and scope["total"] > 0:
++            target = target_account.upper()
++            if scope["executable"] <= 0:
++                modes = ", ".join(f"{name}={count}" for name, count in sorted(scope["modes"].items()))
++                blockers.append(f"матрица: 0/{scope['total']} строк разрешают {target} ({modes})")
++            elif scope["blocked"] > 0:
++                notes.append(f"матрица {target}: разрешено {scope['executable']}/{scope['total']} строк")
++            else:
++                notes.append(f"матрица {target}: разрешено {scope['executable']}/{scope['total']} строк")
++
++        suffix = (" · " + "; ".join(notes)) if notes else ""
+         if blockers:
+-            text = "ИСПОЛНЕНИЕ СЕЙЧАС МОЖЕТ БЫТЬ ЗАБЛОКИРОВАНО: " + "; ".join(blockers)
++            text = "ИСПОЛНЕНИЕ СЕЙЧАС МОЖЕТ БЫТЬ ЗАБЛОКИРОВАНО: " + "; ".join(blockers) + suffix
+             color = RED
+         else:
+             text = (
+-                f"КОНФИГУРАЦИЯ ГОТОВА К ПРОВЕРКЕ: стратегий {len(enabled)}, инструментов {len(symbols)}. "
++                f"КОНФИГУРАЦИЯ ГОТОВА К ПРОВЕРКЕ: стратегий {len(enabled)}, инструментов {len(symbols)}{suffix}. "
+                 "После сохранения всё равно нужны xAPI, START AUTO, PIE/GRK ALLOW и broker guards."
+             )
+             color = GREEN
+@@ -2733,6 +2761,46 @@
+             "Теперь подключитесь к DEMO и нажмите START AUTO. Все PIE/GRK и broker-фильтры продолжают действовать.",
+         )
+ 
++    def _prepare_selected_real_execution(self):
++        strategies = [name for name, control in self.execution_strategy_checks.items() if control.isChecked()]
++        symbols = [name for name, control in self.execution_symbol_checks.items() if control.isChecked()]
++        if not strategies or not symbols:
++            QtWidgets.QMessageBox.warning(
++                self, "Подготовка REAL", "Выберите хотя бы одну стратегию и один инструмент AUTO."
++            )
++            return
++        answer = QtWidgets.QMessageBox.warning(
++            self,
++            "Подготовка REAL",
++            "Вы переводите выбранный AUTO scope в режим REAL. Это сохраняет постоянное разрешение матрицы "
++            "для выбранных стратегий, инструментов и их таймфреймов.\n\n"
++            "Сделка сейчас НЕ отправляется. Для фактической торговли всё равно нужны REAL xAPI-сессия, "
++            "отдельный START AUTO с кодовой фразой, PIE/GRK ALLOW и все broker/strategy guards.\n\n"
++            "Продолжить?",
++            QtWidgets.QMessageBox.StandardButton.Yes | QtWidgets.QMessageBox.StandardButton.No,
++            QtWidgets.QMessageBox.StandardButton.No,
++        )
++        if answer != QtWidgets.QMessageBox.StandardButton.Yes:
++            return
++        self.execution_checks["autotrade_enabled"].setChecked(True)
++        self.execution_checks["deployment_matrix_enabled"].setChecked(True)
++        if not self._save_execution_filters(show_message=False):
++            return
++        matrix, changed, total = set_deployment_scope_mode(
++            self.controller.s, "REAL", strategies=strategies, symbols=symbols,
++        )
++        self.controller.s["deployment_matrix_enabled"] = True
++        self._push_setting_to_legacy("deployment_matrix_enabled", True)
++        self.controller.apply_deployment_matrix(matrix)
++        self._reload_deployment_matrix()
++        self._refresh_execution_settings_summary()
++        QtWidgets.QMessageBox.information(
++            self,
++            "Подготовка REAL завершена",
++            f"REAL разрешён для выбранного AUTO scope: {total} строк; изменено {changed}.\n"
++            "Теперь подключитесь к REAL и нажмите START AUTO. START AUTO отдельно подтвердит реальную торговлю.",
++        )
++
+     def _filter_settings(self, term: str):
+         needle = term.strip().lower()
+         for key, editor in self._setting_editors.items():
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_2_shadow_audit.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_2_shadow_audit.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_2_shadow_audit.py	2026-09-07 09:26:30.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_2_shadow_audit.py	2026-09-11 10:38:33.122454193 +0000
+@@ -277,7 +277,7 @@
+         root = Path(__file__).resolve().parents[1]
+         ui = (root / "pro_ui.py").read_text(encoding="utf-8")
+         settings = (root / "settings.py").read_text(encoding="utf-8")
+-        self.assertIn('VERSION = "10.3.5"', ui)
++        self.assertIn('VERSION = "10.3.6"', ui)
+         self.assertIn('("Shadow & Audit", "Shadow & Audit")', ui)
+         self.assertIn('("Strategy Control", "Strategy Control")', ui)
+         self.assertIn("class DonutChart", ui)
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_3_6_real_execution_hotfix.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_3_6_real_execution_hotfix.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_3_6_real_execution_hotfix.py	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_3_6_real_execution_hotfix.py	2026-09-11 10:39:16.039169735 +0000
+@@ -0,0 +1,165 @@
++from __future__ import annotations
++
++import unittest
++from pathlib import Path
++
++from deployment_policy import (
++    deployment_key,
++    deployment_scope_summary,
++    set_deployment_scope_mode,
++)
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def cfg(**updates):
++    base = {
++        "deployment_matrix_enabled": True,
++        "deployment_default_mode": "SHADOW",
++        "deployment_matrix": {},
++        "enabled_strategies": ["SMART_MONEY", "LUIZA"],
++        "autotrade_symbols": ["EURUSD", "GOLD"],
++        "analysis_timeframes": ["M15", "H1"],
++        "strategy_timeframes": {
++            "SMART_MONEY": ["M15", "H1"],
++            "LUIZA": ["M15", "H1"],
++        },
++    }
++    base.update(updates)
++    return base
++
++
++class RealExecutionHotfixTests(unittest.TestCase):
++    def test_default_shadow_scope_has_zero_real_execution_rows(self):
++        summary = deployment_scope_summary(cfg(), "real")
++        self.assertEqual(summary["total"], 8)
++        self.assertEqual(summary["executable"], 0)
++        self.assertEqual(summary["modes"], {"SHADOW": 8})
++
++    def test_prepare_real_promotes_only_selected_auto_scope(self):
++        settings = cfg()
++        matrix, changed, total = set_deployment_scope_mode(
++            settings, "REAL", strategies=["LUIZA"], symbols=["GOLD"]
++        )
++        self.assertEqual(total, 2)
++        self.assertEqual(changed, 2)
++        self.assertEqual(matrix[deployment_key("LUIZA", "GOLD", "M15")], "REAL")
++        self.assertEqual(matrix[deployment_key("LUIZA", "GOLD", "H1")], "REAL")
++        self.assertNotIn(deployment_key("SMART_MONEY", "EURUSD", "M15"), matrix)
++        promoted = cfg(deployment_matrix=matrix)
++        summary = deployment_scope_summary(promoted, "real", strategies=["LUIZA"], symbols=["GOLD"])
++        self.assertEqual(summary["executable"], 2)
++
++    def test_demo_and_real_permissions_remain_distinct(self):
++        settings = cfg(deployment_matrix={
++            deployment_key("SMART_MONEY", "EURUSD", "M15"): "DEMO",
++            deployment_key("SMART_MONEY", "EURUSD", "H1"): "REAL",
++        })
++        demo = deployment_scope_summary(settings, "demo", strategies=["SMART_MONEY"], symbols=["EURUSD"])
++        real = deployment_scope_summary(settings, "real", strategies=["SMART_MONEY"], symbols=["EURUSD"])
++        self.assertEqual(demo["executable"], 2)
++        self.assertEqual(real["executable"], 1)
++
++
++    def test_start_auto_refuses_false_real_arm_when_scope_is_shadow_only(self):
++        import app as app_module
++
++        class Var:
++            def __init__(self, value): self.value = value
++            def get(self): return self.value
++            def set(self, value): self.value = value
++
++        class Dummy:
++            pass
++
++        dummy = Dummy()
++        dummy.connected = True
++        dummy._connection_degraded = False
++        dummy.connected_mode = "real"
++        dummy.mode = Var("real")
++        dummy.s = cfg(
++            autotrade_enabled=True,
++            enabled_strategies=["SMART_MONEY"],
++            autotrade_symbols=["EURUSD"],
++            strategy_timeframes={"SMART_MONEY": ["M15"]},
++            deployment_matrix={},
++        )
++        dummy._enabled_strategies = lambda: ["SMART_MONEY"]
++        dummy._active_strategy = lambda: "SMART_MONEY"
++        dummy.autotrade_armed = False
++        dummy.real_armed = False
++        warnings = []
++        original_warning = app_module.messagebox.showwarning
++        try:
++            app_module.messagebox.showwarning = lambda title, message, **kwargs: warnings.append((title, message))
++            app_module.App.arm_autotrade(dummy)
++        finally:
++            app_module.messagebox.showwarning = original_warning
++        self.assertFalse(dummy.autotrade_armed)
++        self.assertFalse(dummy.real_armed)
++        self.assertTrue(warnings)
++        self.assertIn("ни одна выбранная строка", warnings[0][1])
++
++    def test_start_auto_can_arm_real_after_scope_is_explicitly_real(self):
++        import app as app_module
++
++        class Var:
++            def __init__(self, value): self.value = value
++            def get(self): return self.value
++            def set(self, value): self.value = value
++
++        class Label:
++            def __init__(self): self.last = {}
++            def config(self, **kwargs): self.last.update(kwargs)
++
++        class Dummy:
++            pass
++
++        key = deployment_key("SMART_MONEY", "EURUSD", "M15")
++        dummy = Dummy()
++        dummy.connected = True
++        dummy._connection_degraded = False
++        dummy.connected_mode = "real"
++        dummy.mode = Var("real")
++        dummy.s = cfg(
++            autotrade_enabled=True,
++            enabled_strategies=["SMART_MONEY"],
++            autotrade_symbols=["EURUSD"],
++            strategy_timeframes={"SMART_MONEY": ["M15"]},
++            deployment_matrix={key: "REAL"},
++        )
++        dummy._enabled_strategies = lambda: ["SMART_MONEY"]
++        dummy._active_strategy = lambda: "SMART_MONEY"
++        dummy.autotrade_armed = False
++        dummy.real_armed = False
++        dummy.trade_state_lbl = Label()
++        dummy._show_event = lambda event: None
++        dummy.monitor_var = Var(False)
++        dummy._schedule_monitor = lambda immediate=False: None
++        original_warning = app_module.messagebox.showwarning
++        original_yesno = app_module.messagebox.askyesno
++        original_string = app_module.simpledialog.askstring
++        try:
++            app_module.messagebox.showwarning = lambda *args, **kwargs: None
++            app_module.messagebox.askyesno = lambda *args, **kwargs: True
++            app_module.simpledialog.askstring = lambda *args, **kwargs: "REAL"
++            app_module.App.arm_autotrade(dummy)
++        finally:
++            app_module.messagebox.showwarning = original_warning
++            app_module.messagebox.askyesno = original_yesno
++            app_module.simpledialog.askstring = original_string
++        self.assertTrue(dummy.autotrade_armed)
++        self.assertTrue(dummy.real_armed)
++        self.assertIn("AUTO REAL", dummy.trade_state_lbl.last.get("text", ""))
++
++    def test_ui_exposes_explicit_prepare_real_and_arm_preflight(self):
++        ui = (ROOT / "pro_ui.py").read_text(encoding="utf-8")
++        app = (ROOT / "app.py").read_text(encoding="utf-8")
++        self.assertIn("Подготовить выбранное к REAL", ui)
++        self.assertIn("def _prepare_selected_real_execution", ui)
++        self.assertIn("deployment_scope_summary", app)
++        self.assertIn("ни одна выбранная строка не разрешает", app)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_3_strategy_control.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_3_strategy_control.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_3_strategy_control.py	2026-09-07 09:26:30.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_3_strategy_control.py	2026-09-11 10:38:33.123601301 +0000
+@@ -198,7 +198,7 @@
+ 
+         root = Path(__file__).resolve().parents[1]
+         ui = (root / "pro_ui.py").read_text(encoding="utf-8")
+-        self.assertIn('VERSION = "10.3.5"', ui)
++        self.assertIn('VERSION = "10.3.6"', ui)
+         self.assertIn("def _build_strategy_control", ui)
+         self.assertIn("ЗАБЛОКИРОВАТЬ НОВЫЙ РИСК", ui)
+         self.assertIn("Сохранить матрицу", ui)
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_ui.py /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_ui.py
+--- /mnt/data/mark2_owner/MARK_2_PRO_v10_3_5_WEEKEND_RECONNECT_HOTFIX/tests/test_v10_ui.py	2026-09-07 09:26:32.000000000 +0000
++++ /mnt/data/MARK_2_PRO_v10_3_6_REAL_EXECUTION_HOTFIX/tests/test_v10_ui.py	2026-09-11 10:38:33.122623115 +0000
+@@ -42,7 +42,7 @@
+ 
+     def test_authorization_hotfix_guards_ui_callbacks(self):
+         source = (ROOT / "pro_ui.py").read_text(encoding="utf-8")
+-        self.assertIn('VERSION = "10.3.5"', source)
++        self.assertIn('VERSION = "10.3.6"', source)
+         self.assertIn("_install_qt_dialog_bridge", source)
+         self.assertIn("def safe_sync", source)
+         self.assertIn('show_runtime_error("controller-event-pump"', source)

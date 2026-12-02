@@ -1,0 +1,25 @@
+MARK 2 PRO v10.4.4 RISK EPISODE STABILITY RC — QA REPORT
+
+Base: v10.4.3 ALWAYS-ON STABILITY RC
+
+Changes validated:
+- directional signal key excludes mutable entry price
+- legacy signal journal keys remain deduplicated
+- recovery L0/L1/L2 overlapping positions collapse into one basket outcome
+- consecutive-loss cooldown is strategy-scoped on production signal paths
+- account-wide streak has separate setting and defaults OFF
+- daily/weekly/session/DD/margin/open-risk/reconciliation protections remain account-wide
+- account_id is persisted in analytics events/broker history and added to forensic CSV/Excel export
+- per-strategy GRK cache is isolated while broker history rows are shared within cache window
+
+Automated QA:
+- compileall: PASS
+- unittest: 188/188 PASS
+- ResourceWarning treated as error: 188/188 PASS
+
+Real report validation (TechnoInvest_Trading_Report_20260915_131331):
+- 287 raw MARK broker rows -> 212 logical outcomes after basket aggregation
+- overlapping HARE/GRID recovery legs aggregate into single outcomes
+- latest profitable OLD_MONEY episode resets the strategy loss streak as expected
+
+No strategy alpha mathematics were changed. The release changes idempotency/risk-accounting/report identity only.

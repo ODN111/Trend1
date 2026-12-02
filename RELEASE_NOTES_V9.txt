@@ -1,0 +1,48 @@
+MARK 2 DEVELOPER 9.0.2 XAPI SESSION HOTFIX — 2026-08-24
+
+FIX
+- Fixed BE103: Not logged on getChartLastRequest after xAPI command-session loss/reconnect.
+- xAPI credentials are cached in process memory only and used to restore login automatically; nothing new is persisted to disk.
+- Safe/read-only commands are retried once after explicit BE103 following reconnect + re-login.
+- tradeTransaction is NEVER automatically replayed after BE103 or an ambiguous transport failure, preventing duplicate live orders.
+- Heartbeat now validates an authenticated server request rather than relying only on ping.
+- Preserves the 9.0.1 Signal schema hotfix and all v9 strategy/risk behavior.
+
+MARK 2 DEVELOPER 9.0.1 HOTFIX — 2026-08-24
+
+FIX
+- Herman Adaptive Recovery Smart Money seed adapter updated to the current Signal schema.
+- Replaced stale Signal.sweep_idx with Signal.signal_idx.
+- Replaced stale Signal.ob with Signal.order_block.
+- Fixes scanner/monitoring ERR: 'Signal' object has no attribute 'sweep_idx'.
+- No strategy logic, risk limits, xAPI behavior or v9 multi-timeframe rules changed.
+
+MARK 2 DEVELOPER 9.0 — 2026-08-24
+
+NEW — TRUE MULTI-TIMEFRAME SCANNING
+- Algorithm timeframes are independently selectable from M5, M15, M30, H1, H4 and D1.
+- Scanner and monitoring analyze every selected timeframe in one pass; chart TF no longer controls algorithm scope.
+- Modes: INDEPENDENT, CONFIRMATION and TREND_FILTER.
+- Default TREND_FILTER lets higher selected TFs control direction while lower TFs provide entries.
+- Directional trade comments include execution TF; duplicate guard allows separate TF positions within portfolio limits.
+- Grid/HARE remain one recovery basket per symbol: v9 analyzes all selected TFs and selects the strongest current seed to avoid cross-TF basket interference.
+
+NEW — SIMPLE MODE
+- Separate Simple Mode tab with Conservative / Moderate / Aggressive profiles.
+- Horizon presets: Short-term, Universal, Medium-term, All timeframes.
+- Low / Medium / High sizing level.
+- Simple mode forces deposit-based dynamic lot sizing and synchronizes portfolio limits.
+
+NEW — MTF DASHBOARD
+- Per-symbol/per-TF bias, aggregate MTF bias, alignment, regime, strategy, current signal and quality.
+- Global bias summary for the most recent scan.
+
+SAFETY
+- Auto trading is disarmed whenever a Simple profile is applied.
+- Existing v8 Portfolio Intelligence caps remain in force.
+- v9 adds per-strategy-per-TF duplicate protection for directional positions.
+- Recovery engines are deliberately not split into independent TF baskets in this release.
+
+MIGRATION
+- settings_v8.json is automatically read if settings_v9.json does not exist.
+- Existing V5-V8 directional comments remain recognized for duplicate/concentration protection.

@@ -1,0 +1,34 @@
+MARK 2 PRO v10.4.3 CORE INVARIANTS vs v10.4.2
+
+smc_engine.py: IDENTICAL
+  sha256=d89856bfbcd9534fe8dfaa4643a7fddbd3f54ecda487c3c3c94fa026150261f2
+strategy_engines.py: IDENTICAL
+  sha256=3bac7040c0d997d5bea78d220e41217c7e363fdc982ebfdc5e142979e43b92c7
+mtf_engine.py: IDENTICAL
+  sha256=34aa905579773440a0c0b18151e30eb71ea8944cfcec516f708e5ae3a52e9d4a
+market_context.py: IDENTICAL
+  sha256=9f7fe415607537621de4e7adfde805caacbe6d262535655d40b8bfc702b7fc1e
+portfolio_intelligence.py: IDENTICAL
+  sha256=8e650d651ec6f3c0ca879cb6b4b25a9c426b41f27689378dfb0099e0a12f1a33
+global_risk.py: IDENTICAL
+  sha256=c7963018d99e72e7e415864849e277671655a1255befe026fb0a9b29cc921849
+risk_manager.py: IDENTICAL
+  sha256=6576b224beea38d8966a75b3cb0096de92098e81f420b2c8ec7fa3f4262cb57c
+strategy_genome.py: IDENTICAL
+  sha256=b281ee89c79c745e5e045a093d9fc346802c2beb091eebba9ffbef60c6f42629
+grid_martingale.py: IDENTICAL
+  sha256=ff51c1b010592a0f4dc254aaae0a9f86c35285234cb9a7af6cd77d0485caed23
+herman_recovery.py: IDENTICAL
+  sha256=78c0cac28d540cd4f9e41f1e4a43d77a849d08e5ccd25aeb1b86330281488fe1
+luiza_strategy.py: IDENTICAL
+  sha256=909a5f1b27aaf9d3caccd88d5abead505b0e6388853615a72e7008fc9708ee90
+trading.py: IDENTICAL
+  sha256=f4f9c8a964c1cd36bc598e07930e4405c414e6a420d60a057748404c23a1d13e
+deployment_policy.py: IDENTICAL
+  sha256=9afc93701abe6defd27c38c75a432e60de61888728d6e8ced1bcf9c2ae0b4124
+execution_readiness.py: IDENTICAL
+  sha256=2c12dc57c8d80b1f7d45be36ea0761c4caa6c83f02daaf63d7b405c9aaae344a
+audit_engine.py: IDENTICAL
+  sha256=fbf5aca37c084fe915afc7dadd4eb027ab9db5f700c5dad7ee3d408c9281e7d5
+
+IDENTICAL 15/15

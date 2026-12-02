@@ -1,0 +1,48 @@
+MARK 2 PRO v10.3.7 — GOLDEN RELEASE CANDIDATE QA
+
+BASELINE
+- Source: MARK 2 PRO v10.3.6 REAL EXECUTION HOTFIX.
+- v10.3.6 source ZIP SHA-256:
+  5ac5f5d479f56e77611f7c181132970d03187c40df6fd30dd8c1414bde58c142
+
+AUTOMATED VALIDATION
+- compileall: PASS
+- unittest suite: 153/153 PASS
+- full suite executed with ResourceWarning monitoring: PASS; zero unclosed-database warnings
+- 10-minute headless connected runtime: PASS
+- 503/reconnect/degraded simulation: PASS
+- tradeTransaction no-replay after ambiguous transport failure: PASS
+- REAL/SHADOW deployment regression: PASS
+- SQLite lifecycle regression: PASS
+- xAPI appName/version consistency regression: PASS
+
+TRADING/RISK INVARIANTS
+The following runtime modules are byte-identical to v10.3.6:
+- smc_engine.py
+- strategy_engines.py
+- portfolio_intelligence.py
+- global_risk.py
+- risk_manager.py
+- strategy_genome.py
+- grid_martingale.py
+- herman_recovery.py
+- luiza_strategy.py
+- trading.py
+- deployment_policy.py
+- execution_readiness.py
+
+QUALITY CHANGES ONLY
+- analytics_log.py introduces a transactional connection context that always closes SQLite connections; audit_engine.py uses the same lifecycle.
+- xapi_client.py stale historical appName replaced with Mark 2 Pro 10.3.7.
+- runtime/UI/audit version metadata synchronized.
+- old forensic tests updated to close connections they opened directly.
+
+NOT YET PROVEN IN THIS QA ENVIRONMENT
+- Windows PyInstaller build on target PC.
+- Provider-specific DEMO broker acceptance/fills.
+- Provider-specific REAL broker acceptance/fills.
+- Natural production 503 timing/behavior.
+
+PROMOTION STATUS
+RELEASE CANDIDATE. Do not label GOLDEN until target Windows + DEMO acceptance
+passes. REAL smoke is an operator decision and should only follow successful DEMO.

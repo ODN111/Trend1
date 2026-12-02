@@ -1,0 +1,24 @@
+MARK 2 PRO v10.4.1 — SIGNAL CONTROL HOTFIX QA
+
+Base: v10.4.0 Multi-Account Alpha / v10.3.10 Reconciliation Hotfix
+
+Changes:
+- Explicit Settings quick toggle for system notifications.
+- Explicit Settings quick toggle for trading signal notifications.
+- Explicit Settings quick toggle for notification sound.
+- Explicit Settings quick toggle for historical hit-rate execution gate.
+- History threshold controls visually disabled when the history execution gate is OFF.
+- History statistics remain calculated/displayed when execution gate is OFF.
+- No market_data_cache.py / MarketDataCache / incremental VPS cache in supported branch.
+
+Regression:
+- compileall: PASS
+- unittest discover: 170/170 PASS
+- unittest with ResourceWarning promoted to error: 170/170 PASS
+- core invariants vs v10.4.0: 14/14 unchanged
+
+Report evidence (TechnoInvest_Trading_Report_20260914_132213):
+- current signals are present; market/scanner is alive.
+- latest Global Risk decisions return ALLOW.
+- dominant directional execution block is historical hit-rate below configured threshold.
+- Grid has separate blocks when calculated volume is below broker lotMin; not altered by this hotfix.

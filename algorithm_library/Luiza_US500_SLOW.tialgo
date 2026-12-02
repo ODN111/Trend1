@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "package_id": "herman.hare.luiza.us500.slow.v1",
+  "name": "Luiza Slow — US500",
+  "version": "1.0",
+  "author": "Herman Batts",
+  "base_strategy": "HERMAN_RECOVERY",
+  "description": "Herman Adaptive Recovery Engine preset for US500. Luiza Slow. Heuristic research starting profile; not claimed as optimized until OOS/tick validation.",
+  "parameters": {
+    "hare_profile": "Luiza Slow",
+    "hare_entry_model": "AUTO",
+    "hare_spacing_mode": "FIBONACCI",
+    "hare_volume_mode": "LINEAR",
+    "hare_allow_long": true,
+    "hare_allow_short": true,
+    "hare_allow_countertrend": false,
+    "hare_min_quality": 85,
+    "hare_boll_period": 24,
+    "hare_boll_std": 2.38,
+    "hare_rsi_period": 14,
+    "hare_rsi_long": 28.0,
+    "hare_rsi_short": 72.0,
+    "hare_fractal_left": 3,
+    "hare_fractal_right": 3,
+    "hare_fractal_rsi_long": 40.0,
+    "hare_fractal_rsi_short": 60.0,
+    "hare_smc_displacement_atr": 1.3,
+    "hare_smc_min_rr": 1.6,
+    "hare_smc_max_retrace_bars": 14,
+    "hare_hybrid_window_bars": 4,
+    "hare_hybrid_min_models": 2,
+    "hare_base_lot": 0.01,
+    "hare_multiplier": 1.0,
+    "hare_multiplier_hard_cap": 1.7,
+    "hare_max_levels": 3,
+    "hare_max_total_positions": 9,
+    "hare_spacing_atr": 1.3,
+    "hare_fib_lookback": 120,
+    "hare_fib_ratios": "0.382,0.618",
+    "hare_rollback_enabled": true,
+    "hare_rollback_atr": 0.2,
+    "hare_rollback_candle": true,
+    "hare_target_atr": 0.45,
+    "hare_target_decay_per_level": 0.08,
+    "hare_min_target_atr": 0.18,
+    "hare_hard_stop_atr": 5.3,
+    "hare_max_lot": 0.12,
+    "hare_max_basket_loss_pct": 1.25,
+    "hare_max_margin_use_pct": 10.0,
+    "hare_max_spread_pct": 0.18,
+    "hare_pause_news": true,
+    "hare_risk_from_deposit": true,
+    "hare_instrument_family": "US500"
+  },
+  "routing": {
+    "symbols": [
+      "US500"
+    ],
+    "timeframes": [
+      "M5",
+      "M15",
+      "M30",
+      "H1"
+    ],
+    "regimes": [
+      "RANGE",
+      "TREND",
+      "HIGH_VOL"
+    ],
+    "profile": "SLOW",
+    "volatility_min": 0.0,
+    "volatility_max": 5.0
+  },
+  "research": {
+    "status": "HEURISTIC_UNVALIDATED",
+    "stability_score": null,
+    "basis": "HARE design + reverse-analysis of SpeedRun presets; requires 20Y/tick walk-forward validation before statistical claims.",
+    "created_utc": "2026-08-14T19:00:00Z"
+  },
+  "tags": [
+    "Luiza",
+    "Luiza Slow",
+    "US500",
+    "Herman Adaptive Recovery",
+    "Herman Batts"
+  ]
+}

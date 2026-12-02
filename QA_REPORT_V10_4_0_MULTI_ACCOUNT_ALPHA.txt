@@ -1,0 +1,41 @@
+MARK 2 PRO v10.4.1 — MULTI-ACCOUNT ALPHA QA
+
+Base: v10.3.10 RECONCILIATION HOTFIX
+
+Automated Python regression suite:
+- 167 / 167 PASS
+- includes 10 new multi-account tests
+
+New regression coverage:
+1. multi-account profiles never persist credentials;
+2. account risk multiplier is reduction-only;
+3. DEMO profile cannot persist a REAL execution ceiling;
+4. two xAPI account contexts own separate clients/PIE/GRK/audit DBs;
+5. ARM state is independent per account;
+6. REAL account requires explicit real_confirmed state;
+7. strategy/symbol market-analysis union is account-aware;
+8. routing excludes wrong strategies/symbols;
+9. two DEMO accounts can accept the same shared directional signal independently;
+10. UI/source contract exposes A2..A4 manager and v10.4.1.
+
+Static/syntax:
+- py_compile: PASS for changed modules
+- compileall: PASS
+
+Trading-domain invariants:
+- strategy mathematics, MTF, PIE, GRK calculations, Grid/HARE/LUIZA engines,
+  risk_manager, trading.py, deployment_policy and execution_readiness remain
+  byte-identical to v10.3.10 (see CORE_INVARIANTS_SHA256_V10_4_0.txt).
+
+Environment limitation:
+- PySide6 runtime is not installed in the Linux QA container, so a live Qt visual
+  smoke-test cannot be executed here. The Windows package installs PySide6-Essentials
+  from requirements.txt; operator UI acceptance is required before REAL.
+
+Required operator acceptance:
+- MAIN DEMO + A2 DEMO connect simultaneously;
+- independent ARM/STOP;
+- shared signal -> independent broker execution checks;
+- A2 reconciliation clean;
+- A3/A4 only after A2 acceptance;
+- REAL only after explicit per-account confirmation and DEMO validation.

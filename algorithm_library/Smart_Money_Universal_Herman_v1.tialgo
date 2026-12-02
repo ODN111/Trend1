@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "package_id": "herman.smart_money.universal.v1",
+  "name": "Smart Money Universal — Herman",
+  "version": "1.0",
+  "author": "Herman Batts",
+  "base_strategy": "SMART_MONEY",
+  "description": "Универсальный стартовый профиль Smart Money. Предназначен для дальнейшей walk-forward калибровки по tick data; не заявлен как оптимальный до завершения исследования.",
+  "parameters": {
+    "macro_period": 1440,
+    "context_period": 240,
+    "execution_period": 15,
+    "swing_left": 3,
+    "swing_right": 3,
+    "atr_period": 14,
+    "displacement_atr": 1.15,
+    "stop_buffer_atr": 0.15,
+    "max_retrace_bars": 20,
+    "min_rr": 1.6,
+    "min_quality_score": 70,
+    "autotrade_min_quality": 85,
+    "autotrade_min_rr": 2.0,
+    "autotrade_require_history": true,
+    "autotrade_min_history_rate": 55.0,
+    "autotrade_min_history_sample": 10
+  },
+  "research": {
+    "status": "BASELINE_NOT_OPTIMIZED",
+    "target_universe": ["US100", "US500", "EURUSD", "GBPUSD", "USDJPY", "DE40", "GOLD"],
+    "target_method": "20Y tick execution + walk-forward optimization"
+  },
+  "tags": ["SMC", "baseline", "Herman Batts", "TechnoInvest"]
+}

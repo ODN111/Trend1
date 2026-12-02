@@ -1,0 +1,18 @@
+MARK 2 PRO v10.4.3 ALWAYS-ON STABILITY RC
+
+Base: v10.4.2 FAST-CLOSE RECONCILIATION HOTFIX
+Focus: 24/7 supervised xAPI connection lifecycle
+Settings schema: 15
+Automated tests: 182
+
+Changed runtime areas:
+- app.py: MAIN heartbeat/reconnect/recovery barrier
+- xapi_client.py: transient/permanent outage classification, v10.4.3 appName
+- multi_account.py: independent A2-A4 always-on recovery
+- settings.py/ui_localization.py/pro_ui.py: supervisor controls/status
+- headless_controller.py: terminal release label
+- tests: stability regression coverage
+- docs: Always-On operational guide
+
+Trading strategy/risk core remains byte-identical to v10.4.2 for the 15 files listed in
+CORE_INVARIANTS_SHA256_V10_4_3.txt.

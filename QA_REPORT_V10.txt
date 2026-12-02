@@ -1,0 +1,57 @@
+MARK 2 PRO v10.3.6 — QA REPORT
+REAL EXECUTION / DEPLOYMENT MATRIX + WEEKEND HTTP 503 RECONNECT HOTFIX
+by from Herman Batts
+
+AUTOMATED RESULT
+- Python py_compile / compileall: PASS.
+- Unit/integration/forensic/runtime suite: 150/150 PASS.
+- Accelerated ten-minute connected-runtime regression: PASS.
+- Repeated HTTP 503 outage/recovery runtime: PASS.
+- Qt-only runtime and xAPI no-replay contracts: PASS.
+
+XAPI RECOVERY
+- 503 handshake is classified as temporary: PASS.
+- Raw nginx HTML is replaced by bounded Russian status: PASS.
+- TLS certificate failures are not misclassified as temporary: PASS.
+- Network unreachable/reset/timeout are temporary: PASS.
+- Temporary failure bypasses modal QMessageBox: PASS.
+- Reconnect delays grow 5 → 300 sec and remain bounded: PASS.
+- New execution readiness is blocked during degraded state: PASS.
+- Monitor/chart/heartbeat stop issuing ordinary work while degraded: PASS.
+- Account and margin probes precede broker reconciliation: PASS.
+- Monitoring resumes only after reconciliation: PASS.
+- Existing AUTO arm is preserved through a temporary outage: PASS.
+- Permanent authorization error disarms AUTO: PASS.
+
+ORDER SAFETY
+- tradeTransaction is not replayed after BE103: PASS.
+- tradeTransaction is not replayed after ambiguous socket reset: PASS.
+- Recovery worker contains no trade command: PASS.
+
+REGRESSION
+- Execution Readiness and three-column settings page: PASS.
+- REAL/SHADOW dashboard, date filters and Excel report: PASS.
+- Deployment Matrix, PIE, GRK, Replay and reconciliation: PASS.
+- SMC, Old Money, Grid, HARE, Luiza, MTF, analytics and Research: PASS.
+- AUTO/REAL ARM, STOP/FREEZE and existing broker guards: PASS.
+- Default SHADOW scope has zero REAL execution permission: PASS.
+- START AUTO refuses false REAL ARM with 0 executable rows: PASS.
+- Selected REAL preparation changes only selected strategy/symbol/TF scope: PASS.
+- REAL ARM succeeds only after explicit REAL deployment permission: PASS.
+
+ENVIRONMENT NOTE
+- The QA environment does not hold the user's broker credentials and cannot
+  force the provider's production nginx endpoint into maintenance. The exact
+  503 response from the screenshot is injected at transport and runtime levels.
+- PySide6 visual launch is unavailable in Linux QA because the runner lacks
+  libEGL.so.1. Source/Qt contracts pass; final Windows visual acceptance remains
+  a target-machine check.
+
+TARGET ACCEPTANCE
+- Unpack v10.3.6 into a new folder and run CHECK_V10.bat.
+- Build/run on Windows and connect to DEMO using the provider-correct URL.
+- During the next actual 503 verify amber RECONNECTING, absence of a modal popup,
+  automatic recovery and an XAPI RECOVERED event with reconciliation result.
+- Before REAL, select the intended AUTO scope and use «Подготовить выбранное к REAL».
+- Confirm the UI shows REAL executable rows > 0 before START AUTO.
+- Compare open positions with xStation before enabling REAL use.

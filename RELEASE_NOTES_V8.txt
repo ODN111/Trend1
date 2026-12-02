@@ -1,0 +1,38 @@
+TechnoInvest Trading Lab 8.0 — Portfolio Intelligence / Forensic Analytics Edition
+from by Herman Batts
+
+NEW — PORTFOLIO INTELLIGENCE ENGINE
+- New PortfolioIntelligenceEngine sits above Smart Money, Old Money, Grid and HARE.
+- Capital routing uses account drawdown, margin use, symbol concentration, risk clusters, regime, relative volatility, MTF alignment, signal quality and Genome research confidence.
+- Default clusters: US_EQUITY, USD_FX, EU_EQUITY, PRECIOUS_METALS, ENERGY.
+- PIE can ALLOW, REDUCE or BLOCK NEW RISK; it cannot increase user risk budget above 1.00 multiplier.
+- Existing Grid/HARE baskets remain manageable even when new risk is blocked.
+- New Grid/HARE recovery levels honor PIE block/reduction without moving the original hard basket loss guard.
+- Fail-closed behavior: PIE calculation errors block new risk but do not disable protective management of existing recovery baskets.
+
+NEW — JOURNAL / REPORTS
+- Persistent SQLite analytics database: analytics_v8.sqlite3.
+- Structured event log for signals, Genome routing, PIE decisions, execution and recovery lifecycle.
+- Broker history synchronization through xAPI client.
+- Broker trade reconciliation stores P/L, commission, storage/swap, volume, side, open/close times and prices, SL/TP, position/order identifiers and custom comments.
+- Detailed ZIP export with HTML + CSV + JSON.
+- Report metrics: Net P/L, Win Rate, Profit Factor, averages, closed-P/L max DD, consecutive losses, duration, commission/storage and strategy/symbol breakdown.
+- Settings snapshot redacts password/secret/token fields.
+
+UI
+- Added Portfolio Intelligence tab.
+- Added Journal / Reports tab.
+- Total tabs: 12.
+- Settings now expose PIE and analytics controls.
+- Version/title/tagline updated to 8.0.
+
+COMPATIBILITY
+- v7/v6/v5/v4/v3/v2 settings migration retained.
+- Existing JSONL journal filename retained intentionally to preserve duplicate-signal continuity.
+- HARE/Grid ownership comment prefixes retained for recovery of existing baskets across upgrade.
+- Luiza 21 packages and Strategy Genome routing retained.
+
+SAFETY
+- Portfolio Intelligence multiplier is clamped to [0,1].
+- Existing basket kill-switch remains anchored to base configured strategy risk rather than a dynamic PIE haircut.
+- Broker/live behavior still requires DEMO forward validation before REAL.

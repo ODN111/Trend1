@@ -1,0 +1,48 @@
+MARK 2 PRO v10.4.3 — ALWAYS-ON STABILITY RC QA
+
+Purpose
+-------
+Stability-only release for unattended xAPI recovery across weekend/night/maintenance outages.
+No trading-alpha changes are intended.
+
+Automated verification
+----------------------
+- compileall: PASS
+- unittest discover: 182/182 PASS
+- unittest with ResourceWarning promoted to error: 182/182 PASS
+- core strategy/risk/execution invariants vs v10.4.2: 15/15 byte-identical
+- private signing key scan: no key file/header found
+- experimental v10.3.8/v10.3.9 market_data_cache.py: NOT PRESENT
+
+Always-On regression coverage
+-----------------------------
+- market/session closed classified as temporary availability state
+- initial secondary-account HTTP 503 becomes managed WAITING state
+- MAIN heartbeat market closure enters supervised recovery without modal error
+- explicit TLS/certificate failure remains operator-action error
+- runtime AUTO ARM preserved while connection is degraded
+- MAIN reconnect has no attempt-count limit and saturates at configured max delay
+- A2-A4 reconnect has no attempt-count limit
+- secondary account recovers independently and preserves ARM
+- broker reconciliation is mandatory before recovery clears DEGRADED
+- reconciliation failure keeps account fail-closed and schedules another retry
+- ambiguous tradeTransaction is still excluded from automatic replay
+
+Default supervisor settings
+---------------------------
+- xapi_always_on = true
+- xapi_heartbeat_sec = 120
+- xapi_reconnect_max_sec = 300
+- backoff sequence = 5, 10, 20, 40, 60, 120, 180, 300 sec, then bounded indefinitely
+
+Known boundary
+--------------
+Credentials and ARM are intentionally not persisted to disk. The supervisor can wait for hours/days
+while the process stays alive, but a full Windows/application restart requires a new login and ARM.
+A future opt-in DPAPI vault/service-autostart feature should be reviewed separately.
+
+Live acceptance still required
+------------------------------
+This environment cannot prove an actual weekend/maintenance response from the user's broker gateway.
+Acceptance on Windows/VPS should confirm WAITING -> AUTH/ACCOUNT -> RECONCILIATION -> CONNECTED,
+first on DEMO and then under the user's normal operational setup.

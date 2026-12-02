@@ -1,0 +1,31 @@
+MARK 2 PRO v10.4.1 — MULTI-ACCOUNT ALPHA
+
+Base: v10.3.10 Reconciliation Hotfix
+
+ADDED
+- multi_account.py
+- MAIN + A2..A4 runtime architecture
+- independent xAPI sessions and ARM states
+- independent PIE / GRK / execution controllers
+- independent TradeJournal / forensic SQLite / reconciliation
+- account-level strategy/symbol routing
+- reduction-only risk multiplier
+- Qt ACCOUNTS manager
+- explicit per-account REAL confirmation
+- 10 multi-account regression tests
+
+UNCHANGED TRADING DOMAIN
+- SMC / Old Money / MTF / Market Context
+- Grid / HARE / Luiza math
+- PIE / GRK algorithms
+- Risk Manager
+- Strategy Genome
+- TradingController math/guards
+- Deployment Policy
+- Execution Readiness
+
+ALPHA LIMITATIONS
+- MAIN is market-data leader
+- follower strategy parameter/timeframe math is shared
+- account-level ceiling instead of full per-account deployment matrix
+- no consolidated Global Multi-Account Risk yet

@@ -1,0 +1,54 @@
+TechnoInvest Trading Lab 8.0 QA
+Build: 2026-08-14
+Edition: Portfolio Intelligence / Forensic Analytics / Luiza / Strategy Genome
+from by Herman Batts
+
+STATIC / COMPILE
+- python -m py_compile *.py tests/*.py: PASS
+- Hardcoded secret-like Python assignments scan: 0 findings
+- Bundled Luiza .tialgo files: 21
+- Total bundled .tialgo files: 24
+
+AUTOMATED TESTS
+- Total discovered tests: 54
+- Result: 54/54 PASS
+
+V8 COVERAGE
+- Portfolio cluster mapping / white-label symbol normalization.
+- Portfolio Intelligence never raises the user's risk budget above multiplier 1.00.
+- Account drawdown hard-stop blocks new risk.
+- HIGH_VOL blocks new HARE/recovery starts when configured.
+- Existing HARE basket remains manageable under a portfolio brake.
+- Correlated cluster cap blocks additional risk.
+- Grid controller obeys PIE block for new basket.
+- Grid controller blocks a new recovery level without abandoning an existing basket.
+- Dynamic portfolio multiplier is separated from the original hard basket-loss guard.
+- Directional trade ownership recognizes legacy TI-V5/V6/V7 comments while new orders use TI-V8.
+- TradeJournal forwards execution telemetry to SQLite.
+- Broker trade reconciliation filters robot trades by customComment and stores realized fields.
+- Detailed report ZIP includes HTML, broker trades, all events, flattened PIE decisions,
+  signals, executions, recovery lifecycle, event/reason summaries, strategy/symbol summaries and JSON snapshots.
+- Flattened Portfolio Intelligence CSV exposes risk_multiplier and allocation fields for analysis.
+- All legacy v2-v7 tests still pass.
+
+GUI SMOKE (Linux/Xvfb source-level)
+- 900x620: PASS
+- 1366x768: PASS
+- 1920x1000: PASS
+- Total tabs: 12
+- Portfolio Intelligence tab: PASS
+- Journal / Reports tab: PASS
+- All tabs selectable: PASS
+
+REPORTING NOTES
+- Analytics DB: %APPDATA%\TechnoInvestSMC\analytics_v8.sqlite3
+- Report export: HTML + CSV + JSON in a ZIP container.
+- max_closed_pnl_drawdown is drawdown of the closed-P/L curve, not intraday open-equity drawdown.
+- Report settings snapshot redacts fields containing password/secret/token.
+
+IMPORTANT LIVE LIMITATION
+- No broker-side TechnoInvest/X Open Hub authentication or live order execution was performed in this Linux build environment.
+- The Windows EXE/installer must be compiled on Windows using the included builders.
+- getTradesHistory synchronization, real symbol specifications, SL/TP/MODIFY/CLOSE behavior, comment persistence,
+  execution/slippage/gaps and restart recovery must be forward-tested on DEMO before REAL use.
+- Bundled Luiza profiles remain HEURISTIC_UNVALIDATED until actual research/forward validation is performed.

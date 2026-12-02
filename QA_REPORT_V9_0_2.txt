@@ -1,0 +1,19 @@
+MARK 2 DEVELOPER 9.0.2 — QA REPORT
+Build date: 2026-08-24
+
+Issue fixed:
+- BE103: Not logged - getChartLastRequest after xAPI command socket/session loss.
+
+Session recovery behavior:
+- Credentials cached in process memory only after successful user login flow.
+- Fresh/recreated command socket is re-authenticated automatically before ordinary requests.
+- Explicit BE103 on safe/read-only/status requests triggers one reconnect + login + retry.
+- Safe/read-only requests also recover once after a transport disconnect.
+- tradeTransaction is NEVER replayed automatically after BE103 or ambiguous socket failure.
+- Heartbeat uses getCurrentUserData to validate/keep authenticated session alive.
+- Existing 9.0.1 Signal schema hotfix retained.
+
+Automated QA:
+- Python compileall: PASS
+- unittest discover: 65 tests PASS
+- Dedicated xAPI session recovery tests: 4 PASS

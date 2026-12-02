@@ -1,0 +1,8 @@
+websocket-client>=1.8,<2
+winotify>=1.1,<2
+pyinstaller>=6.10,<7
+PySide6-Essentials>=6.8,<7
+certifi>=2026.6.17
+truststore>=0.10.4,<1
+
+cryptography>=46,<47

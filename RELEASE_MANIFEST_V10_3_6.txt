@@ -1,0 +1,21 @@
+MARK 2 PRO v10.3.6 — REAL EXECUTION / DEPLOYMENT MATRIX HOTFIX
+Developer/Owner source package.
+
+Primary hotfix files:
+- app.py
+- deployment_policy.py
+- pro_ui.py
+- tests/test_v10_3_6_real_execution_hotfix.py
+
+Behavior:
+- SHADOW remains forensic telemetry and can run in parallel with REAL.
+- REAL broker execution is impossible unless selected deployment rows are REAL.
+- START AUTO refuses to arm when selected scope has zero broker-executable rows.
+- UI provides explicit “Подготовить выбранное к REAL” for the selected AUTO scope.
+- PIE, GRK, margin/spread/news/lot/position guards and REAL runtime confirmation remain intact.
+
+Validation:
+- python compileall: PASS.
+- python unittest discover: 150/150 PASS.
+- 6 dedicated REAL/SHADOW deployment regression tests included.
+- Windows GUI/broker live acceptance still requires target-machine DEMO/REAL session.

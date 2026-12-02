@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "package_id": "herman.grid.fibonacci.moderate.v1",
+  "name": "Fibonacci Grid Moderate — Herman",
+  "version": "1.0",
+  "author": "Herman Batts",
+  "base_strategy": "GRID_MARTINGALE",
+  "description": "Ограниченная Fibonacci-сетка умеренного профиля. Не является бесконечным мартингейлом.",
+  "parameters": {
+    "grid_profile": "MODERATE",
+    "grid_spacing_mode": "FIBONACCI",
+    "grid_fib_lookback": 96,
+    "grid_fib_ratios": "0.236,0.382,0.618,0.786",
+    "grid_min_quality": 72,
+    "grid_base_lot": 0.01,
+    "grid_multiplier": 1.40,
+    "grid_multiplier_hard_cap": 2.00,
+    "grid_max_levels": 4,
+    "grid_target_atr": 0.55,
+    "grid_hard_stop_atr": 6.0,
+    "grid_max_lot": 0.16,
+    "grid_max_basket_loss_pct": 2.50,
+    "grid_max_margin_use_pct": 16.0,
+    "grid_pause_news": true,
+    "grid_allow_countertrend": false
+  },
+  "research": {"status": "BASELINE_NOT_OPTIMIZED"},
+  "tags": ["grid", "fibonacci", "bounded martingale", "Herman Batts"]
+}

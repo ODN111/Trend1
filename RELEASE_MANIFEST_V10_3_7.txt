@@ -1,0 +1,27 @@
+MARK 2 PRO v10.3.7 — GOLDEN RELEASE CANDIDATE
+Developer/Owner source package.
+
+BASELINE
+- Inherits trading, strategies, Deployment Matrix, PIE, GRK, Shadow/Audit,
+  reconnect/reconciliation and REAL execution hotfix behavior from v10.3.6.
+- No strategy mathematics, sizing rules, risk thresholds or broker order semantics
+  are intentionally changed in this release candidate.
+
+QUALITY FIXES
+1. analytics_log.py closes every SQLite connection explicitly via contextlib.closing.
+   Python's sqlite3.Connection context manager commits/rolls back but does not close;
+   v10.3.6 therefore emitted ResourceWarning during forensic tests.
+2. xapi_client.py appName is synchronized to "Mark 2 Pro 10.3.7" instead of the
+   stale historical "Mark 2 9.0.2" identifier.
+3. Runtime/audit/UI version metadata is synchronized to 10.3.7.
+4. Added Golden RC regression tests for version consistency, xAPI appName and
+   SQLite resource lifecycle.
+
+PROMOTION RULE
+This build is a RELEASE CANDIDATE until Windows + broker acceptance completes:
+- local CHECK passes;
+- DEMO order accepted and reconciled;
+- reconnect/degraded behavior verified as practical/available;
+- REAL scope preflight shows executable rows > 0;
+- one minimum-volume REAL smoke order (only if operator explicitly chooses) is
+  broker-confirmed and reconciled without duplicate/untracked anomalies.

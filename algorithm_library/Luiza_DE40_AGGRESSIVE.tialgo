@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "package_id": "herman.hare.luiza.de40.aggressive.v1",
+  "name": "Luiza Agressive — DE40",
+  "version": "1.0",
+  "author": "Herman Batts",
+  "base_strategy": "HERMAN_RECOVERY",
+  "description": "Herman Adaptive Recovery Engine preset for DE40. Luiza Agressive. Heuristic research starting profile; not claimed as optimized until OOS/tick validation.",
+  "parameters": {
+    "hare_profile": "Luiza Agressive",
+    "hare_entry_model": "AUTO",
+    "hare_spacing_mode": "FIBONACCI",
+    "hare_volume_mode": "PROGRESSIVE",
+    "hare_allow_long": true,
+    "hare_allow_short": true,
+    "hare_allow_countertrend": false,
+    "hare_min_quality": 71,
+    "hare_boll_period": 20,
+    "hare_boll_std": 2.15,
+    "hare_rsi_period": 12,
+    "hare_rsi_long": 34.0,
+    "hare_rsi_short": 66.0,
+    "hare_fractal_left": 2,
+    "hare_fractal_right": 2,
+    "hare_fractal_rsi_long": 46.0,
+    "hare_fractal_rsi_short": 54.0,
+    "hare_smc_displacement_atr": 1.1,
+    "hare_smc_min_rr": 1.2,
+    "hare_smc_max_retrace_bars": 22,
+    "hare_hybrid_window_bars": 5,
+    "hare_hybrid_min_models": 1,
+    "hare_base_lot": 0.01,
+    "hare_multiplier": 1.5,
+    "hare_multiplier_hard_cap": 1.7,
+    "hare_max_levels": 5,
+    "hare_max_total_positions": 15,
+    "hare_spacing_atr": 0.95,
+    "hare_fib_lookback": 120,
+    "hare_fib_ratios": "0.146,0.236,0.382,0.500",
+    "hare_rollback_enabled": true,
+    "hare_rollback_atr": 0.1,
+    "hare_rollback_candle": true,
+    "hare_target_atr": 0.8,
+    "hare_target_decay_per_level": 0.07,
+    "hare_min_target_atr": 0.22,
+    "hare_hard_stop_atr": 7.3,
+    "hare_max_lot": 0.32,
+    "hare_max_basket_loss_pct": 3.75,
+    "hare_max_margin_use_pct": 23.0,
+    "hare_max_spread_pct": 0.25,
+    "hare_pause_news": true,
+    "hare_risk_from_deposit": true,
+    "hare_instrument_family": "DE40"
+  },
+  "routing": {
+    "symbols": [
+      "DE40"
+    ],
+    "timeframes": [
+      "M5",
+      "M15",
+      "M30",
+      "H1"
+    ],
+    "regimes": [
+      "RANGE",
+      "TREND",
+      "HIGH_VOL"
+    ],
+    "profile": "AGGRESSIVE",
+    "volatility_min": 0.0,
+    "volatility_max": 5.0
+  },
+  "research": {
+    "status": "HEURISTIC_UNVALIDATED",
+    "stability_score": null,
+    "basis": "HARE design + reverse-analysis of SpeedRun presets; requires 20Y/tick walk-forward validation before statistical claims.",
+    "created_utc": "2026-08-14T19:00:00Z"
+  },
+  "tags": [
+    "Luiza",
+    "Luiza Agressive",
+    "DE40",
+    "Herman Adaptive Recovery",
+    "Herman Batts"
+  ]
+}

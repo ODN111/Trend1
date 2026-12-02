@@ -1,0 +1,3 @@
+Original report replay: 2 CRITICAL anomalies reproduced.
+Patched report replay: 0 CRITICAL; CLOSED; P/L 56.46; 5 broker fills retained.
+59 tests passed (12 added). Windows/xAPI live: NOT RUN.

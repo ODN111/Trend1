@@ -1,0 +1,7 @@
+MARK 2 PRO v10.3.10 — RECONCILIATION HOTFIX
+
+Purpose: remove false Global Risk freeze caused by xAPI acknowledgement/history identifier drift.
+Base: v10.3.7 stable branch.
+Main code change: audit_engine.py reconciliation identity matching.
+Tests: 157/157 PASS.
+See RECONCILIATION_HOTFIX_ANALYSIS_RU.md.

@@ -1,0 +1,24 @@
+MARK 2 PRO v10.3.10 — RECONCILIATION HOTFIX QA
+
+Base: v10.3.7 GOLDEN RC (stable direct xAPI market-data path)
+
+Automated verification
+- compileall: PASS
+- unittest suite: 157/157 PASS
+- ResourceWarning treated as error: PASS
+- new reconciliation regression tests: 4/4 PASS
+
+Production-report replay (TechnoInvest_Trading_Report_20260914_121146.zip)
+- stale local intents: 2
+- matched after hotfix: 2
+- final states: CLOSED, CLOSED
+- CRITICAL reconciliation anomalies: 0
+- false LOST_ORDER: 0
+- false DUPLICATE_LOCAL_INTENT: 0
+- historical broker trades without local forensic intents remain HIGH only and do not trigger GRK critical freeze.
+
+Behavioral invariants
+- 14 strategy/MTF/risk/execution domain files are byte-identical to v10.3.7.
+- No v10.3.8/v10.3.9 market-data cache is present.
+- True simultaneous duplicate active intents remain CRITICAL.
+- LOST_ORDER detection remains active when neither broker_order nor broker_position can be found.

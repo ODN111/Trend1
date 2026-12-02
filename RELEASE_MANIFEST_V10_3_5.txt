@@ -1,0 +1,67 @@
+MARK 2 PRO v10.3.5 — RELEASE MANIFEST
+WEEKEND / HTTP 503 RECONNECT HOTFIX
+by from Herman Batts
+
+BASELINE
+- Stable source: MARK 2 PRO v10.3.4 Execution Readiness & Settings Hotfix.
+- Release branch is separate; v10.3.4 is not overwritten.
+
+ROOT CAUSE
+- Temporary xAPI WebSocket handshake/transport failures were routed into a
+  modal Qt error dialog.
+- The dialog paused the controller event pump and thereby paused reconnect,
+  heartbeat and monitoring callbacks.
+
+CHANGED MODULES
+- xapi_client.py — temporary HTTP/transport classifier and bounded safe message.
+- app.py — non-modal degraded state, execution pause, bounded reconnect backoff,
+  account/margin probe, broker reconciliation and controlled resume.
+- headless_controller.py — recovery state contracts for the Qt-only runtime.
+- pro_ui.py — amber RECONNECTING status and explicit new-order pause display.
+- audit_engine.py / version metadata — algorithm snapshot updated to v10.3.5.
+- tests/test_v10_3_5_weekend_reconnect.py — 503 and no-replay regression tests.
+- tests/test_v10_headless_runtime.py — full repeated-outage runtime simulation.
+- Documentation, Windows check and installer metadata.
+
+UNCHANGED TRADING/RISK ENGINES VS v10.3.4
+- trading.py f4f9c8a964c1cd36bc598e07930e4405c414e6a420d60a057748404c23a1d13e
+- grid_martingale.py ff51c1b010592a0f4dc254aaae0a9f86c35285234cb9a7af6cd77d0485caed23
+- herman_recovery.py 78c0cac28d540cd4f9e41f1e4a43d77a849d08e5ccd25aeb1b86330281488fe1
+- luiza_strategy.py 909a5f1b27aaf9d3caccd88d5abead505b0e6388853615a72e7008fc9708ee90
+- portfolio_intelligence.py 8e650d651ec6f3c0ca879cb6b4b25a9c426b41f27689378dfb0099e0a12f1a33
+- global_risk.py c7963018d99e72e7e415864849e277671655a1255befe026fb0a9b29cc921849
+- deployment_policy.py 9764ae1b9324590bcd8131c6dce7391bbf325859fa996724a21a4b472aa16a4b
+- strategy_engines.py 3bac7040c0d997d5bea78d220e41217c7e363fdc982ebfdc5e142979e43b92c7
+- risk_manager.py 6576b224beea38d8966a75b3cb0096de92098e81f420b2c8ec7fa3f4262cb57c
+- execution_readiness.py 2c12dc57c8d80b1f7d45be36ea0761c4caa6c83f02daaf63d7b405c9aaae344a
+
+NEW/CHANGED SOURCE HASHES
+- app.py 53512afd0da1c202882860fa84fd47c34987dd0361fc76912823ba9fa3b634b0
+- xapi_client.py 42255474bae9a13a92207a5ed2e5e8f54736008f7fa17723938d65ea0b9e9882
+- pro_ui.py 71b89467a4ab3836af3293006db21b084aa2d002b6a086e4f681ff672bee6ca6
+- headless_controller.py d334fe73f67237c8fcaf55127af51d170649ffb97f9a25b0cce78ac5b084c1c6
+- audit_engine.py 9292545e11b85305c8541ab47a68803dfbeb752a18e9706b5c80e36edd2c7f76
+- tests/test_v10_3_5_weekend_reconnect.py 76770ba6b7e132e5b768ba853e7802523677e7719c73d7800b6f34bf14ea35fe
+- tests/test_v10_headless_runtime.py 0e26e755594d6a0da9139531eca0ec96be1feb93880995005b09ed7f4fae8454
+
+SAFETY CONTRACTS
+- Temporary outage cannot open a modal error dialog.
+- New readiness is BLOCKED for the entire degraded period.
+- Recovery performs account/margin probe and broker reconciliation before resume.
+- Existing AUTO intent survives only a temporary outage.
+- Permanent login error disarms AUTO.
+- tradeTransaction is never replayed after an ambiguous socket failure.
+
+VERIFICATION
+- python compileall: PASS.
+- python unittest discover: 144/144 PASS.
+- accelerated ten-minute connected runtime: PASS.
+- repeated 503 → backoff → reconciliation → resume runtime: PASS.
+- final ZIP CRC/unpack/compile/test verification: performed after packaging.
+
+TARGET ACCEPTANCE
+- Build and inspect on Windows.
+- Connect DEMO with the URL belonging to the account provider.
+- Observe the next real provider outage: RECONNECTING must remain non-modal.
+- Confirm XAPI RECOVERED and reconciliation result in Events.
+- Compare broker positions with xStation before REAL continuation.

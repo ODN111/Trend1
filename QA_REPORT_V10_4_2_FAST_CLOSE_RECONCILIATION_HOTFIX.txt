@@ -1,0 +1,20 @@
+MARK 2 PRO v10.4.2 — FAST-CLOSE RECONCILIATION HOTFIX QA
+
+compileall: PASS
+unit/regression tests: 171/171 PASS
+ResourceWarning-as-error suite: PASS
+
+New production regression:
+- accepted order can open+close before first reconciliation;
+- broker_position was never learned;
+- closed history exposes different order/order2 IDs;
+- unique symbol/side/volume/time/comment signature matches the real trade;
+- intent heals to CLOSED and persists broker_position;
+- no false LOST_ORDER;
+- no false UNTRACKED_BROKER_TRADE for the consumed record.
+
+Safety invariants:
+- ambiguous signature never auto-matches;
+- true LOST_ORDER remains CRITICAL;
+- true duplicate intents remain CRITICAL;
+- no strategy/risk/execution math changed.

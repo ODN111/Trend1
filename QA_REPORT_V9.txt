@@ -1,0 +1,24 @@
+MARK 2 DEVELOPER 9.0 — QA REPORT
+Date: 2026-08-24
+
+Automated tests
+- Python unittest discovery: 59 tests PASSED.
+- Python compile check: app.py, mtf_engine.py, simple_profiles.py, settings.py, trading.py, portfolio_intelligence.py and supporting modules PASSED.
+
+UI smoke test (xvfb)
+- Application instantiated and destroyed cleanly.
+- Title: Mark 2 9.0 — DEVELOPER • TechnoInvest Trading Lab.
+- Tabs present: Simple Mode, MTF Dashboard, Scanner, Signals, Autotrades, Notifications, Calendar, Algorithms, Strategy Genome / Luiza, Portfolio Intelligence, Journal / Reports, Research 20Y, Settings, Safety.
+- Default algorithm TFs: M5, M15, M30, H1, H4, D1.
+
+v9 functional safeguards
+- MTF timeframes normalized to M5..D1.
+- Directional risk budget is shared across active TFs using MTF weights; shares sum to 1.0.
+- Directional position comments include execution TF and duplicate guard is per strategy+TF.
+- Grid/HARE do NOT run multiple independent recovery baskets per TF; strongest current TF seed is selected per symbol/strategy.
+- Simple profile application forces dynamic deposit-based sizing and disarms autotrading.
+
+Limitations of this QA environment
+- No live xAPI credentials were used.
+- No Windows EXE was produced in Linux; use BUILD_WINDOWS.bat / BUILD_ONEFILE.bat on Windows.
+- DEMO forward validation is still required before REAL.

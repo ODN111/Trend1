@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "package_id": "herman.old_money.universal.v1",
+  "name": "Old Money Trend Pullback — Herman",
+  "version": "1.0",
+  "author": "Herman Batts",
+  "base_strategy": "OLD_MONEY",
+  "description": "Базовый профиль тренд + откат. Требует дальнейшей калибровки на длинной истории.",
+  "parameters": {
+    "macro_period": 1440,
+    "context_period": 240,
+    "execution_period": 15,
+    "old_fast_ema": 50,
+    "old_slow_ema": 200,
+    "old_pullback_ema": 20,
+    "old_rsi_period": 14,
+    "old_rsi_long_trigger": 45.0,
+    "old_rsi_short_trigger": 55.0,
+    "old_pullback_atr": 0.60,
+    "old_stop_atr": 1.20,
+    "old_min_rr": 2.0,
+    "old_min_quality": 70,
+    "old_slope_bars": 8,
+    "old_swing_lookback": 10,
+    "old_allow_short": true,
+    "autotrade_min_quality": 82,
+    "autotrade_min_rr": 2.0
+  },
+  "research": {"status": "BASELINE_NOT_OPTIMIZED"},
+  "tags": ["trend", "pullback", "Herman Batts", "TechnoInvest"]
+}
